@@ -1,0 +1,282 @@
+export const SITE_CDN = 'https://cdn.shopify.com/s/files/1/0949/7814/6604/files/';
+
+export const V7 = (name: string) => `/assets/img/v7/${name}.jpg`;
+
+export const LOGO_IMG = '/assets/img/montone-logo.png';
+
+export const BRAND_LOGOS: Record<string, string> = {
+  montone: '/assets/img/montone-logo.png',
+  milklab: '/assets/img/milklab.png',
+  maidubai: '/assets/img/maidubai.png',
+  rubicon: '/assets/img/rubicon.png',
+};
+
+export interface CategoryConfig {
+  key: string;
+  name: string;
+  intro: string;
+  image: string;
+  defaultDose: number;
+  defaultDoseUnit: string;
+  defaultPackNoun: string;
+}
+
+export const CATEGORIES: CategoryConfig[] = [
+  { key: 'syrups', name: 'Syrups', intro: '1 L bottles for coffee, mocktails, milkshakes and desserts.', image: V7('cat-syrups'), defaultDose: 30, defaultDoseUnit: 'ml', defaultPackNoun: 'bottles' },
+  { key: 'pulps', name: 'Fruit pulps', intro: '1.25 kg bottles of fruit pulp for drinks and desserts.', image: V7('cat-pulps'), defaultDose: 40, defaultDoseUnit: 'g', defaultPackNoun: 'bottles' },
+  { key: 'creams', name: 'Sweet creams', intro: 'Pistachio, hazelnut and more for pastry and fillings.', image: V7('cat-creams'), defaultDose: 20, defaultDoseUnit: 'g', defaultPackNoun: 'tubs' },
+  { key: 'toppings', name: 'Sauces and toppings', intro: 'Sauces and toppings for desserts, shakes and bowls.', image: V7('cat-toppings'), defaultDose: 20, defaultDoseUnit: 'g', defaultPackNoun: 'bottles' },
+  { key: 'acai', name: 'Açai', intro: 'Brazilian açai with guaraná for bowls and smoothies.', image: V7('cat-acai'), defaultDose: 100, defaultDoseUnit: 'g', defaultPackNoun: 'tubs' },
+  { key: 'milk', name: 'Plant-based milks', intro: 'MilkLab barista milks: oat, almond, soy, coconut and macadamia, made for steaming.', image: V7('cat-milk'), defaultDose: 200, defaultDoseUnit: 'ml', defaultPackNoun: 'cartons' },
+  { key: 'coffee', name: 'Coffee beans', intro: 'Single-origin whole beans.', image: V7('cat-coffee'), defaultDose: 18, defaultDoseUnit: 'g', defaultPackNoun: 'bags' },
+  { key: 'blends', name: 'Speciality blends', intro: 'Colour-rich powders for lattes and baking.', image: V7('cat-blends'), defaultDose: 5, defaultDoseUnit: 'g', defaultPackNoun: 'pouches' },
+  { key: 'softserve', name: 'Soft serve', intro: 'Powder mixes for soft-serve machines.', image: V7('cat-softserve'), defaultDose: 100, defaultDoseUnit: 'ml', defaultPackNoun: 'bags' },
+  { key: 'choc', name: 'Chocolate', intro: 'Chocolate powder and callets for drinks and baking.', image: V7('cat-choc'), defaultDose: 25, defaultDoseUnit: 'g', defaultPackNoun: 'bags' },
+  { key: 'granola', name: 'Granola', intro: 'Crunchy granola for bowls and breakfast.', image: V7('cat-granola'), defaultDose: 40, defaultDoseUnit: 'g', defaultPackNoun: 'pouches' },
+  { key: 'water', name: 'Water', intro: 'Still and sparkling water in glass, plus coconut water.', image: V7('cat-water'), defaultDose: 330, defaultDoseUnit: 'ml', defaultPackNoun: 'bottles' },
+];
+
+export const CATEGORY_MAP: Record<string, CategoryConfig> = Object.fromEntries(
+  CATEGORIES.map((c) => [c.key, c]),
+);
+
+export const CAT_ORDER = CATEGORIES.map((c) => c.key);
+
+export const BRANDS: Record<string, { name: string; description: string; logo: string }> = {
+  montone: { name: 'Montone', description: 'Syrups, pulps, creams and more', logo: BRAND_LOGOS.montone },
+  milklab: { name: 'MilkLab', description: 'Plant-based barista milks', logo: BRAND_LOGOS.milklab },
+  maidubai: { name: 'Mai Dubai', description: 'Still and sparkling, in glass', logo: BRAND_LOGOS.maidubai },
+  rubicon: { name: 'Rubicon', description: 'Coconut water', logo: BRAND_LOGOS.rubicon },
+};
+
+export interface PurposeConfig {
+  key: string;
+  name: string;
+  description: string;
+  handles: string[];
+  image: string;
+}
+
+export const PURPOSES: PurposeConfig[] = [
+  { key: 'coffee', name: 'Coffee at home', description: 'Syrups, barista milk and beans', image: V7('purpose-coffee'), handles: ['montone-vanilla-syrup', 'montone-caramel-syrup', 'montone-raspberry-syrup', 'milklab-oat-milk', 'milklab-almond-milk', 'montone-coffee-beans-colombia-supremo', 'montone-italian-chocolate-powder-for-sweet-preparation'] },
+  { key: 'mocktail', name: 'Mocktails and iced drinks', description: 'Bright syrups and sparkling water', image: V7('purpose-mocktail'), handles: ['montone-mojito-syrup', 'montone-passion-fruit-syrup', 'montone-blue-curacao-syrup', 'montone-rose-syrup', 'montone-lime-syrup', 'montone-raspberry-syrup', 'montone-strawberry-syrup', 'mai-dubai-glass-bottle-sparkling-water'] },
+  { key: 'bowls', name: 'Smoothies and açai bowls', description: 'Açai, fruit pulps and granola', image: V7('purpose-bowls'), handles: ['montone-acai-with-guarana', 'montone-mango-pulp', 'montone-strawberry-pulp', 'montone-passion-fruit-pulp-with-seed', 'granola', 'coconut-water'] },
+  { key: 'bake', name: 'Baking and desserts', description: 'Pistachio, hazelnut and chocolate', image: V7('purpose-bake'), handles: ['montone-pistachio-cream-30', 'montonecrunchy-pistachio-cream-30', 'montone-hazelnut-cream', 'dark-chocolate', 'montone-italian-chocolate-powder-for-sweet-preparation'] },
+  { key: 'dairyfree', name: 'Dairy-free drinks', description: 'Plant milks and coconut water', image: V7('purpose-dairyfree'), handles: ['milklab-oat-milk', 'milklab-almond-milk', 'coconut-water'] },
+  { key: 'kids', name: 'Shakes and kids’ treats', description: 'Fun flavours and soft serve', image: V7('purpose-kids'), handles: ['montone-bubble-gum-syrup', 'montone-strawberry-syrup', 'vanilla-soft-ice-cream-powder', 'matcha-soft-ice-cream-powder', 'montone-italian-chocolate-powder-for-sweet-preparation'] },
+];
+
+export const PURPOSE_MAP: Record<string, PurposeConfig> = Object.fromEntries(PURPOSES.map((p) => [p.key, p]));
+
+export interface VenueConfig {
+  key: string;
+  name: string;
+  description: string;
+  image: string;
+  handles: string[];
+  orders: number;
+  unit: 'orders' | 'covers' | 'drinks';
+  mix: Record<string, number>;
+}
+
+export const VENUES: VenueConfig[] = [
+  { key: 'cafe', name: 'Speciality cafés', description: 'Flavoured lattes, iced drinks and plant milk', image: V7('venue-cafe'), handles: ['montone-vanilla-syrup', 'montone-caramel-syrup', 'montone-raspberry-syrup', 'milklab-oat-milk', 'milklab-almond-milk', 'montone-coffee-beans-colombia-supremo', 'montonecrunchy-pistachio-cream-30', 'montone-italian-chocolate-powder-for-sweet-preparation'], orders: 150, unit: 'orders', mix: { coffee: 30, mocktail: 8, smoothie: 8, acai: 3, milk: 22, dessert: 10 } },
+  { key: 'restaurant', name: 'Restaurants', description: 'Mocktails, desserts and table water', image: V7('venue-restaurant'), handles: ['montone-mojito-syrup', 'montone-passion-fruit-syrup', 'montone-blue-curacao-syrup', 'montone-rose-syrup', 'montone-mango-pulp', 'mai-dubai-glass-bottle-still-water', 'mai-dubai-glass-bottle-sparkling-water', 'montone-pistachio-cream-30'], orders: 120, unit: 'covers', mix: { coffee: 8, mocktail: 25, smoothie: 8, acai: 0, milk: 4, dessert: 15 } },
+  { key: 'hotel', name: 'Hotels and banquets', description: 'Breakfast buffets, lounges and in-room', image: V7('venue-hotel'), handles: ['mai-dubai-glass-bottle-still-water', 'mai-dubai-glass-bottle-sparkling-water', 'granola', 'montone-acai-with-guarana', 'montone-mango-pulp', 'milklab-oat-milk', 'montone-coffee-beans-colombia-supremo', 'montone-vanilla-syrup'], orders: 300, unit: 'covers', mix: { coffee: 12, mocktail: 12, smoothie: 10, acai: 5, milk: 8, dessert: 10 } },
+  { key: 'juice', name: 'Juice and smoothie bars', description: 'Pulps, açai and coconut water', image: V7('venue-juice'), handles: ['montone-mango-pulp', 'montone-strawberry-pulp', 'montone-passion-fruit-pulp-with-seed', 'montone-acai-with-guarana', 'coconut-water', 'granola', 'montone-mojito-syrup', 'montone-lime-syrup'], orders: 200, unit: 'orders', mix: { coffee: 0, mocktail: 22, smoothie: 45, acai: 15, milk: 4, dessert: 0 } },
+  { key: 'dessert', name: 'Dessert and gelato shops', description: 'Creams, chocolate and soft serve', image: V7('venue-dessert'), handles: ['montone-pistachio-cream-30', 'montonecrunchy-pistachio-cream-30', 'montone-hazelnut-cream', 'dark-chocolate', 'vanilla-soft-ice-cream-powder', 'matcha-soft-ice-cream-powder', 'montone-italian-chocolate-powder-for-sweet-preparation', 'montone-strawberry-syrup'], orders: 150, unit: 'orders', mix: { coffee: 8, mocktail: 4, smoothie: 8, acai: 8, milk: 4, dessert: 45 } },
+  { key: 'bakery', name: 'Bakeries', description: 'Fillings, chocolate and coffee', image: V7('venue-bakery'), handles: ['montone-pistachio-cream-30', 'montonecrunchy-pistachio-cream-30', 'montone-hazelnut-cream', 'dark-chocolate', 'montone-italian-chocolate-powder-for-sweet-preparation', 'montone-vanilla-syrup', 'montone-caramel-syrup', 'milklab-oat-milk'], orders: 180, unit: 'orders', mix: { coffee: 18, mocktail: 2, smoothie: 2, acai: 0, milk: 10, dessert: 35 } },
+  { key: 'cloud', name: 'Cloud kitchens', description: 'Delivery-friendly drinks and desserts', image: V7('venue-cloud'), handles: ['montone-mojito-syrup', 'montone-passion-fruit-syrup', 'montone-mango-pulp', 'montone-acai-with-guarana', 'montonecrunchy-pistachio-cream-30', 'montone-hazelnut-cream', 'granola', 'coconut-water'], orders: 100, unit: 'orders', mix: { coffee: 4, mocktail: 20, smoothie: 15, acai: 10, milk: 2, dessert: 15 } },
+  { key: 'office', name: 'Office pantries', description: 'Coffee, plant milk and water', image: V7('venue-office'), handles: ['montone-coffee-beans-colombia-supremo', 'milklab-oat-milk', 'milklab-almond-milk', 'montone-vanilla-syrup', 'montone-caramel-syrup', 'mai-dubai-glass-bottle-still-water', 'mai-dubai-glass-bottle-sparkling-water', 'coconut-water'], orders: 80, unit: 'drinks', mix: { coffee: 20, mocktail: 0, smoothie: 0, acai: 0, milk: 30, dessert: 0 } },
+];
+
+export const VENUE_MAP: Record<string, VenueConfig> = Object.fromEntries(VENUES.map((v) => [v.key, v]));
+
+export interface PlannerLineConfig {
+  key: string;
+  name: string;
+  hint: string;
+  dose: number;
+  doseUnit: string;
+  size: number;
+  handles: string[];
+  packNoun: string;
+}
+
+export const PLANNER_LINES: PlannerLineConfig[] = [
+  { key: 'coffee', name: 'Flavoured coffees', hint: 'Lattes and iced coffees with a syrup shot', dose: 30, doseUnit: 'ml', size: 1000, handles: ['montone-vanilla-syrup', 'montone-caramel-syrup'], packNoun: 'bottles' },
+  { key: 'mocktail', name: 'Mocktails and iced teas', hint: 'One syrup pump per drink', dose: 30, doseUnit: 'ml', size: 1000, handles: ['montone-mojito-syrup', 'montone-passion-fruit-syrup', 'montone-blue-curacao-syrup'], packNoun: 'bottles' },
+  { key: 'smoothie', name: 'Smoothies and shakes', hint: 'Fruit pulp as the base', dose: 40, doseUnit: 'g', size: 1250, handles: ['montone-mango-pulp', 'montone-strawberry-pulp', 'montone-passion-fruit-pulp-with-seed'], packNoun: 'bottles' },
+  { key: 'acai', name: 'Açai bowls', hint: 'One scoop per bowl', dose: 100, doseUnit: 'g', size: 3200, handles: ['montone-acai-with-guarana'], packNoun: 'tubs' },
+  { key: 'milk', name: 'Plant-milk drinks', hint: 'Oat or almond instead of dairy', dose: 200, doseUnit: 'ml', size: 1000, handles: ['milklab-oat-milk', 'milklab-almond-milk'], packNoun: 'cartons' },
+  { key: 'dessert', name: 'Desserts and pastry', hint: 'Filling or topping per portion', dose: 20, doseUnit: 'g', size: 1000, handles: ['montone-pistachio-cream-30', 'montonecrunchy-pistachio-cream-30'], packNoun: 'tubs' },
+];
+
+export interface HeroSlide {
+  key: string;
+  alt: string;
+  eyebrow: string;
+  headline: string;
+  body: string;
+  dark?: boolean;
+  darkAll?: boolean;
+  actions: Array<{
+    label: string;
+    href?: string;
+    action?: 'mode-trade';
+    ghost?: boolean;
+  }>;
+}
+
+export const HERO_HOME: HeroSlide[] = [
+  {
+    key: 'hero-home-1',
+    alt: 'Montone caramel syrup and MilkLab oat milk',
+    eyebrow: 'For home kitchens',
+    headline: 'The syrups, pulps, açai and creams UAE cafés use',
+    body: 'Order Montone products. We deliver everywhere in the UAE.',
+    actions: [
+      { label: 'Shop all products', href: '/collections/all' },
+      { label: 'Shop for your café', action: 'mode-trade', ghost: true },
+    ],
+  },
+  {
+    key: 'hero-home-2',
+    alt: 'Montone açai, mango pulp, syrup and pistachio cream',
+    eyebrow: 'Açai, pulps, creams and syrups',
+    headline: 'Make café-style açai bowls and smoothies at home',
+    body: 'Delivered everywhere in the UAE.',
+    actions: [
+      { label: 'Shop açai', href: '/collections/acai' },
+      { label: 'Shop fruit pulps', href: '/collections/pulps', ghost: true },
+    ],
+  },
+];
+
+export const HERO_TRADE: HeroSlide[] = [
+  {
+    key: 'hero-cafe-1',
+    dark: true,
+    alt: 'MilkLab plant milks and Montone syrups',
+    eyebrow: 'For cafés, restaurants and hotels',
+    headline: 'Ingredients priced for your business',
+    body: 'Send your list and Montone replies with your prices on WhatsApp. No account needed.',
+    actions: [
+      { label: 'Browse the catalogue', href: '/collections/all?view=trade' },
+      { label: 'Plan quantities', href: '/pages/order-planner', ghost: true },
+    ],
+  },
+  {
+    key: 'hero-cafe-2',
+    alt: 'Montone açai, syrups and fruit pulps',
+    eyebrow: 'Free delivery and free samples',
+    headline: 'Get one quote for your whole menu',
+    body: 'Syrups, pulps, açai and plant milks by the case.',
+    actions: [
+      { label: 'Request a quote', href: '/pages/request-a-quote' },
+      { label: 'Browse the catalogue', href: '/collections/all?view=trade', ghost: true },
+    ],
+  },
+];
+
+export const PROMO_SLIDES: HeroSlide[] = [
+  { key: 'promo-syrups', alt: 'Montone syrups with an iced latte and a mocktail', eyebrow: 'Montone syrups', headline: 'Flavour every latte, mocktail and shake', body: 'Vanilla, mango, mint, blue curaçao, passion fruit, blueberry and more.', actions: [{ label: 'Shop syrups', href: '/collections/syrups' }] },
+  { key: 'promo-pulps', darkAll: true, alt: 'Montone fruit purees with mango and strawberry smoothies', eyebrow: 'Montone fruit pulps', headline: 'Blend real fruit smoothies in minutes', body: 'Passion fruit, strawberry and mango, ready to pour.', actions: [{ label: 'Shop fruit pulps', href: '/collections/pulps' }] },
+  { key: 'promo-creams', alt: 'Montone sweet creams with a croissant, waffle and milkshake', eyebrow: 'Montone sweet creams', headline: 'Turn croissants, waffles and shakes into dessert', body: 'Hazelnut, biscuit, Ke Bueno, coconut crunch and peanut.', actions: [{ label: 'Shop sweet creams', href: '/collections/creams' }] },
+  { key: 'promo-acai', alt: 'Montone açai puree and classic granola with an açai bowl', eyebrow: 'Montone açai', headline: 'Make café-style açai bowls at home', body: 'Açai puree with guaraná and classic granola.', actions: [{ label: 'Shop açai', href: '/collections/acai' }] },
+  { key: 'promo-blends', alt: 'Montone matcha, beetroot and butterfly pea lattes', eyebrow: 'Montone speciality blends', headline: 'Make matcha, pink and blue lattes at home', body: 'Matcha, beetroot and butterfly pea powders.', actions: [{ label: 'Shop speciality blends', href: '/collections/blends' }] },
+  { key: 'promo-milk', dark: true, alt: 'MilkLab almond, macadamia, soy and oat milk with a flat white', eyebrow: 'MilkLab plant-based milks', headline: 'Get barista-style foam without dairy', body: 'Almond, macadamia, soy and oat, made for coffee.', actions: [{ label: 'Shop plant-based milks', href: '/collections/milk' }] },
+];
+
+export const RECIPE_CATEGORIES: Record<string, string> = {
+  'signature-syrups': 'Signature syrups',
+  'signature-pulps': 'Signature pulps',
+  'signature-acai': 'Signature açai',
+  'sweet-creams': 'Sweet creams',
+  'coffee-beans': 'Coffee recipes',
+  'latest-insights': 'For cafés',
+};
+
+export const RECIPE_IMAGE_OVERRIDES: Record<string, string> = {
+  'Virgin Mojito': V7('recipe-virgin-mojito'),
+  'Mango Mania': V7('recipe-mango-mania'),
+  'Pistachio Rose': V7('recipe-pistachio-rose'),
+  'The Sky': V7('recipe-the-sky'),
+  'Red Velvet': V7('recipe-red-velvet'),
+  'Açaí Smoothie': V7('recipe-acai-smoothie'),
+  'Caramel Coffee': V7('recipe-caramel-coffee'),
+  'Virgin Colada': V7('recipe-virgin-colada'),
+};
+
+export const FEATURED_RECIPE_TITLES = [
+  'Virgin Mojito',
+  'Mango Mania',
+  'Pistachio Rose',
+  'The Sky',
+  'Red Velvet',
+  'Açaí Smoothie',
+  'Caramel Coffee',
+  'Virgin Colada',
+];
+
+export const REC_HAS_PACK = new Set(['Virgin Mojito', 'Mango Mania', 'Pistachio Rose', 'The Sky', 'Açaí Smoothie', 'Virgin Colada']);
+export const REC_NO_BADGE = ['caramel-coffee', 'kinder-coffee', 'speculous-milkshake', 'saffron-milkshake', 'red-velvet-milkshake'];
+
+export const APLUS_MAP: Record<string, { s?: number; w?: number }> = {
+  'milklab-soy-milk': { s: 4 },
+  'montone-100-pure-green-matcha': { s: 4 },
+  'montone-ke-bueno': { s: 3 },
+  'perfetta-al-pistacchio': { s: 4 },
+  'montone-butterfly-pea-blue-matcha-250g': { s: 4 },
+  'montonecrunchy-pistachio-cream-30': { s: 4 },
+  'montone-pistachio-cream-30': { s: 4 },
+  'montone-coconut-crunchy-cream': { s: 4 },
+  'montone-hazelnut-cream': { s: 4 },
+  'milklab-almond-milk': { s: 4 },
+  'montone-biscuit-cream': { s: 4 },
+  'milklab-oat-milk': { s: 4 },
+  'montone-beetroot-powder-pink-matcha': { s: 4 },
+  'peanut-butter-crunchy': { s: 4 },
+  'montone-peanut-butter': { s: 4 },
+  'milklab-coconut-milk': { s: 4 },
+  'white-chocolate-topping': { w: 5, s: 4 },
+  'caramel-topping': { w: 5, s: 4 },
+  'coconut-water': { s: 4, w: 5 },
+  'montone-coffee-beans-colombia-supremo': { s: 4, w: 5 },
+  'montone-coffee-beans-brazil': { s: 4, w: 5 },
+};
+
+export const EXTRA_IMAGES = {
+  founders: `${SITE_CDN}DSC_9923.jpg`,
+  cafe1: `${SITE_CDN}imgi_40_montone-specialty-blends_4c6832fd-47b7-4777-9763-fb91054d2e9e.jpg`,
+  cafe2: `${SITE_CDN}imgi_39_montone-milks.jpg`,
+  seasonPistachio: V7('season-pistachio'),
+};
+
+export const BUNDLES = [
+  { name: 'Home barista set', handles: ['montone-vanilla-syrup', 'montone-caramel-syrup', 'milklab-oat-milk'] },
+  { name: 'Mocktail trio', handles: ['montone-mojito-syrup', 'montone-passion-fruit-syrup', 'montone-blue-curacao-syrup'] },
+  { name: 'Açai bowl kit', handles: ['montone-acai-with-guarana', 'granola', 'montone-mango-pulp'] },
+];
+
+export const HOME_BEST_HANDLES = [
+  'montone-acai-with-guarana',
+  'montone-mango-pulp',
+  'montonecrunchy-pistachio-cream-30',
+  'montone-vanilla-syrup',
+  'montone-caramel-syrup',
+  'milklab-oat-milk',
+  'montone-passion-fruit-pulp-with-seed',
+  'montone-pistachio-cream-30',
+];
+
+export const TRADE_BEST_HANDLES = [
+  'montone-mango-pulp',
+  'montone-vanilla-syrup',
+  'montone-caramel-syrup',
+  'montone-acai-with-guarana',
+  'milklab-oat-milk',
+  'montone-pistachio-cream-30',
+  'montone-passion-fruit-pulp-with-seed',
+  'vanilla-soft-ice-cream-powder',
+];
