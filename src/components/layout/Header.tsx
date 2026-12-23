@@ -4,12 +4,14 @@ import React from 'react';
 import Link from 'next/link';
 import { CATEGORIES, LOGO_IMG } from '@/lib/data/storefront-config';
 import { useStore } from '@/components/common/StoreProvider';
+import { useCart } from '@/components/cart/CartProvider';
 import { IconBag, IconChev, IconClose, IconList, IconMenu, IconSearch } from '@/components/common/Icons';
 import { WA_DISPLAY } from '@/lib/utils/format';
 
 export function Header() {
   const { isTrade, setMode, quote, menuOpen, setMenuOpen } = useStore();
-  const count = isTrade ? quote.length : 0; // Connected to Shopify Cart in Phase 5
+  const { cart, setDrawerOpen } = useCart();
+  const count = isTrade ? quote.length : cart?.totalQuantity || 0;
 
   const ann = isTrade
     ? 'Free delivery across the UAE · Customised quotes · Free samples'
@@ -83,10 +85,15 @@ export function Header() {
                   {count > 0 ? <span className="badge">{count}</span> : null}
                 </Link>
               ) : (
-                <Link className="ib" href="/cart" aria-label="Cart">
+                <button
+                  type="button"
+                  className="ib"
+                  aria-label="Cart"
+                  onClick={() => setDrawerOpen(true)}
+                >
                   <IconBag />
                   {count > 0 ? <span className="badge">{count}</span> : null}
-                </Link>
+                </button>
               )}
             </div>
           </div>

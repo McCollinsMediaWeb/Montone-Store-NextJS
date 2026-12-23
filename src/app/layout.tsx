@@ -3,6 +3,8 @@ import React from 'react';
 import { IBM_Plex_Mono, Raleway } from 'next/font/google';
 import './globals.css';
 import { StoreProvider } from '@/components/common/StoreProvider';
+import { CartProvider } from '@/components/cart/CartProvider';
+import { CartDrawer } from '@/components/cart/CartDrawer';
 import { Header } from '@/components/layout/Header';
 import { Footer } from '@/components/layout/Footer';
 import { BottomNav } from '@/components/layout/BottomNav';
@@ -51,15 +53,18 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <a className="skip" href="#main">Skip to content</a>
         <div className="viewport" id="vp">
           <StoreProvider>
-            <div className="site" id="site">
-              <Header />
-              <main id="main">{children}</main>
-              <Footer />
-            </div>
-            <div id="sticky">
-              <BottomNav />
-            </div>
-            <WhatsAppFloat />
+            <CartProvider>
+              <div className="site" id="site">
+                <Header />
+                <main id="main">{children}</main>
+                <Footer />
+              </div>
+              <div id="sticky">
+                <BottomNav />
+              </div>
+              <CartDrawer />
+              <WhatsAppFloat />
+            </CartProvider>
           </StoreProvider>
         </div>
       </body>

@@ -1,15 +1,19 @@
 import type { Metadata } from 'next';
 import React from 'react';
 import Link from 'next/link';
+import { getAllProducts } from '@/lib/shopify/api';
 import { OrderPlanner } from '@/components/sections/OrderPlanner';
 import { VenueTiles } from '@/components/common/VenueTiles';
+
+export const revalidate = 300;
 
 export const metadata: Metadata = {
   title: 'Order planner | Montone',
   description: 'Work out how many cases to order from your daily orders and menu mix, then add them to your quote list.',
 };
 
-export default function OrderPlannerPage() {
+export default async function OrderPlannerPage() {
+  const products = await getAllProducts();
   return (
     <>
       <div className="wrap">
@@ -25,7 +29,7 @@ export default function OrderPlannerPage() {
             list.
           </p>
         </div>
-        <OrderPlanner />
+        <OrderPlanner products={products} />
       </div>
       <section className="s">
         <div className="wrap">

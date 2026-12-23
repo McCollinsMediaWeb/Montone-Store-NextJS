@@ -1,34 +1,51 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useMemo, useState } from 'react';
 import Link from 'next/link';
+import { useRouter } from 'next/navigation';
+import type { Product } from '@/lib/shopify/types';
 import {
   BRANDS,
   CATEGORIES,
   CATEGORY_MAP,
+  CAT_ORDER,
+  HOME_BEST_HANDLES,
   PURPOSES,
   PURPOSE_MAP,
   VENUES,
   VENUE_MAP,
 } from '@/lib/data/storefront-config';
 import { useStore } from '@/components/common/StoreProvider';
+import { ProductCard } from '@/components/product/ProductCard';
 import { IconClose, IconFilter } from '@/components/common/Icons';
 import { OrderPlanner } from '@/components/sections/OrderPlanner';
+import { packLabelFrom, shortTitle } from '@/lib/utils/format';
 
 export type CollectionKind = 'all' | 'cat' | 'purpose' | 'brand' | 'venue';
 
 interface CollectionViewProps {
   kind: CollectionKind;
   value: string;
+  products: Product[];
+  allProducts?: Product[];
 }
 
-export function CollectionView({ kind, value }: CollectionViewProps) {
-  const { isTrade, setMode } = useStore();
+function priceNum(p: Product): number {
+  const v = parseFloat(p.priceRange.minVariantPrice.amount);
+  return Number.isFinite(v) && v > 0 ? v : Number.POSITIVE_INFINITY;
+}
+
+export function CollectionView({ kind, value, products, allProducts }: CollectionViewProps) {
+  const router = useRouter();
+  const { isTrade, setMode, addQuoteItem, showToast } = useStore();
   const [sort, setSort] = useState('featured');
+  const [selected, setSelected] = useState<string[]>([]);
   const [filterOpen, setFilterOpen] = useState(false);
 
   const effectiveTrade = isTrade || kind === 'venue';
   const tradeSuffix = effectiveTrade && kind !== 'venue' ? '?view=trade' : '';
+  const facetField: 'categoryKey' | 'productType' = kind === 'cat' ? 'productType' : 'categoryKey';
+  const facetLabel = facetField === 'productType' ? 'Product type' : 'Category';
 
   let title = effectiveTrade ? 'Catalogue' : 'All products';
   let intro = effectiveTrade
@@ -36,7 +53,6 @@ export function CollectionView({ kind, value }: CollectionViewProps) {
     : 'The full Montone range, delivered across the UAE.';
   let crumb = effectiveTrade ? 'Catalogue' : 'Shop';
   let tabs: Array<{ key: string; label: string; href: string; active: boolean }> = [];
-  let facetLabel = kind === 'cat' ? 'Product type' : 'Category';
 
   if (kind === 'purpose' && PURPOSE_MAP[value]) {
     const p = PURPOSE_MAP[value];
@@ -87,14 +103,85 @@ export function CollectionView({ kind, value }: CollectionViewProps) {
     ];
   }
 
-  const groupLabel = kind === 'cat' ? 'Product type' : 'Category';
+  const facetOptions = useMemo(() => {
+    const seen: string[] = [];
+    products.forEach((p) => {
+      const v = p[facetField];
+      if (!seen.includes(v)) seen.push(v);
+    });
+    if (facetField === 'categoryKey') {
+      seen.sort((a, b) => CAT_ORDER.indexOf(a) - CAT_ORDER.indexOf(b));
+    }
+    return seen.map((v) => ({
+      value: v,
+      label: facetField === 'categoryKey' ? CATEGORY_MAP[v]?.name || v : v,
+      count: products.filter((p) => p[facetField] === v).length,
+    }));
+  }, [products, facetField]);
+
+  const activeSelected = useMemo(
+    () => selected.filter((s) => facetOptions.some((o) => o.value === s)),
+    [selected, facetOptions],
+  );
+
+  const shown = useMemo(() => {
+    const list = activeSelected.length
+      ? products.filter((p) => activeSelected.includes(p[facetField]))
+      : products.slice();
+
+    const groupIndex = (p: Product) =>
+      facetField === 'categoryKey'
+        ? CAT_ORDER.indexOf(p.categoryKey)
+        : facetOptions.findIndex((o) => o.value === p.productType);
+
+    if (sort === 'best') {
+      list.sort(
+        (a, b) =>
+          (HOME_BEST_HANDLES.indexOf(a.handle) + 1 || 99) -
+          (HOME_BEST_HANDLES.indexOf(b.handle) + 1 || 99),
+      );
+    } else if (sort === 'price-asc') {
+      list.sort((a, b) => priceNum(a) - priceNum(b));
+    } else if (sort === 'price-desc') {
+      list.sort((a, b) => priceNum(b) - priceNum(a));
+    } else if (sort === 'az') {
+      list.sort((a, b) => shortTitle(a.title).localeCompare(shortTitle(b.title)));
+    } else if (sort === 'za') {
+      list.sort((a, b) => shortTitle(b.title).localeCompare(shortTitle(a.title)));
+    } else if (sort === 'group') {
+      list.sort((a, b) => groupIndex(a) - groupIndex(b) || shortTitle(a.title).localeCompare(shortTitle(b.title)));
+    }
+    return list;
+  }, [products, activeSelected, facetField, sort, facetOptions]);
+
+  function toggleFacet(val: string) {
+    setSelected((prev) => (prev.includes(val) ? prev.filter((x) => x !== val) : [...prev, val]));
+  }
+
+  function handleAddStarterKit() {
+    products.forEach((p) => {
+      addQuoteItem(
+        {
+          id: p.handle,
+          handle: p.handle,
+          title: p.title,
+          sku: p.variants[0]?.sku || '',
+          packLabel: packLabelFrom(p.sizeLabel, p.packNoun),
+          imageUrl: p.images[0]?.url || '',
+        },
+        1,
+      );
+    });
+    showToast(`Added ${products.length} starter kit cases to quote list`);
+    router.push('/pages/request-a-quote');
+  }
+
   const sorts = effectiveTrade
     ? [
         ['featured', 'Featured'],
         ['az', 'Name, A to Z'],
         ['za', 'Name, Z to A'],
-        ['group', groupLabel],
-        ['new', 'Newest'],
+        ['group', facetLabel],
       ]
     : [
         ['featured', 'Featured'],
@@ -102,11 +189,85 @@ export function CollectionView({ kind, value }: CollectionViewProps) {
         ['price-asc', 'Price, low to high'],
         ['price-desc', 'Price, high to low'],
         ['az', 'Name, A to Z'],
-        ['group', groupLabel],
-        ['new', 'Newest'],
+        ['group', facetLabel],
       ];
 
   const venue = kind === 'venue' ? VENUE_MAP[value] : undefined;
+
+  const renderFacetList = (prefix: string) =>
+    facetOptions.map((opt) => (
+      <label
+        key={opt.value}
+        className="fopt"
+        htmlFor={`${prefix}-${opt.value.replace(/\W+/g, '')}`}
+      >
+        <input
+          type="checkbox"
+          className="fchk"
+          id={`${prefix}-${opt.value.replace(/\W+/g, '')}`}
+          checked={activeSelected.includes(opt.value)}
+          onChange={() => toggleFacet(opt.value)}
+        />
+        <span>{opt.label}</span>
+        <small>{opt.count}</small>
+      </label>
+    ));
+
+  const renderGrid = () => {
+    if (shown.length === 0) {
+      return (
+        <div className="noresult">
+          <b>No products match these filters</b>
+          {activeSelected.length > 0 ? (
+            <button type="button" className="btn sm ghost" onClick={() => setSelected([])}>
+              Clear filters
+            </button>
+          ) : null}
+        </div>
+      );
+    }
+
+    if (sort !== 'group') {
+      return (
+        <div className="grid">
+          {shown.map((p) => (
+            <ProductCard key={p.id} product={p} forceTrade={kind === 'venue'} />
+          ))}
+        </div>
+      );
+    }
+
+    const groups: Array<{ key: string; label: string; items: Product[] }> = [];
+    shown.forEach((p) => {
+      const gKey = p[facetField];
+      let grp = groups.find((g) => g.key === gKey);
+      if (!grp) {
+        grp = {
+          key: gKey,
+          label: facetField === 'categoryKey' ? CATEGORY_MAP[gKey]?.name || gKey : gKey,
+          items: [],
+        };
+        groups.push(grp);
+      }
+      grp.items.push(p);
+    });
+
+    return (
+      <div className="grid">
+        {groups.map((g) => (
+          <React.Fragment key={g.key}>
+            <div className="ghead">
+              <h3>{g.label}</h3>
+              <small>{g.items.length}</small>
+            </div>
+            {g.items.map((p) => (
+              <ProductCard key={p.id} product={p} forceTrade={kind === 'venue'} />
+            ))}
+          </React.Fragment>
+        ))}
+      </div>
+    );
+  };
 
   return (
     <div className="wrap">
@@ -145,10 +306,13 @@ export function CollectionView({ kind, value }: CollectionViewProps) {
         <aside className="facets" aria-label="Filters">
           <div className="fh">
             <h3>{facetLabel}</h3>
+            {activeSelected.length > 0 ? (
+              <button type="button" className="link" onClick={() => setSelected([])}>
+                Clear
+              </button>
+            ) : null}
           </div>
-          <p className="muted" style={{ fontSize: 13, margin: 0 }}>
-            Filter options will populate automatically once live Shopify products are connected in Phase 4.
-          </p>
+          {renderFacetList('fd')}
         </aside>
 
         <div className="res">
@@ -156,8 +320,11 @@ export function CollectionView({ kind, value }: CollectionViewProps) {
             <button type="button" className="fbtn" onClick={() => setFilterOpen(true)}>
               <IconFilter />
               Filter
+              {activeSelected.length > 0 ? <b>{activeSelected.length}</b> : null}
             </button>
-            <span className="count">Live catalog connects in Phase 4</span>
+            <span className="count">
+              {shown.length} product{shown.length === 1 ? '' : 's'}
+            </span>
             <label className="sortsel" htmlFor="sort">
               <span>Sort</span>
               <select id="sort" value={sort} onChange={(e) => setSort(e.target.value)}>
@@ -170,13 +337,31 @@ export function CollectionView({ kind, value }: CollectionViewProps) {
             </label>
           </div>
 
-          <div className="noresult">
-            <b>Product listings connect to Shopify in Phase 4</b>
-            <p className="muted" style={{ margin: '6px 0 0', maxWidth: '52ch' }}>
-              No mock product data is used. Once Storefront API credentials are configured in Phase 4, live
-              products, prices, stock, variants, filters and sorting will render here.
-            </p>
-          </div>
+          {activeSelected.length > 0 ? (
+            <div className="afchips">
+              {activeSelected.map((v) => (
+                <button
+                  key={v}
+                  type="button"
+                  className="afchip"
+                  onClick={() => toggleFacet(v)}
+                >
+                  {facetField === 'categoryKey' ? CATEGORY_MAP[v]?.name || v : v}
+                  <IconClose />
+                </button>
+              ))}
+              <button
+                type="button"
+                className="link"
+                style={{ fontSize: 13, padding: '8px 2px' }}
+                onClick={() => setSelected([])}
+              >
+                Clear all
+              </button>
+            </div>
+          ) : null}
+
+          {renderGrid()}
         </div>
       </div>
 
@@ -187,13 +372,13 @@ export function CollectionView({ kind, value }: CollectionViewProps) {
               <div>
                 <h2>Starter kit</h2>
                 <p className="muted" style={{ margin: '6px 0 0' }}>
-                  One case of each recommended product in this range: {venue.handles.length} products. Adjust
-                  quantities in your quote list.
+                  One case of each product in this range: {products.length} cases in total. Adjust quantities
+                  in your quote list.
                 </p>
               </div>
-              <Link className="btn" href="/pages/order-planner">
-                Plan quantities
-              </Link>
+              <button type="button" className="btn" onClick={handleAddStarterKit} disabled={!products.length}>
+                Add starter kit to quote list
+              </button>
             </div>
           </section>
           <section className="s">
@@ -203,7 +388,7 @@ export function CollectionView({ kind, value }: CollectionViewProps) {
                 <p>Preset for {venue.name.toLowerCase()}. Change the numbers to match your venue.</p>
               </div>
             </div>
-            <OrderPlanner initialVenue={venue.key} />
+            <OrderPlanner initialVenue={venue.key} products={allProducts || products} />
           </section>
         </>
       ) : !effectiveTrade ? (
@@ -233,13 +418,14 @@ export function CollectionView({ kind, value }: CollectionViewProps) {
             </div>
             <div className="shb">
               <p className="flab">{facetLabel}</p>
-              <p className="muted" style={{ fontSize: 13.5, margin: 0 }}>
-                Facet filters will populate from live Shopify products in Phase 4.
-              </p>
+              {renderFacetList('fm')}
             </div>
             <div className="shf">
+              <button type="button" className="btn ghost" onClick={() => setSelected([])}>
+                Clear
+              </button>
               <button type="button" className="btn" style={{ flex: 1 }} onClick={() => setFilterOpen(false)}>
-                Close
+                Show {shown.length} product{shown.length === 1 ? '' : 's'}
               </button>
             </div>
           </div>

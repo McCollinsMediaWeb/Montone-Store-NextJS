@@ -10,7 +10,10 @@ import {
   VENUES,
   VENUE_MAP,
 } from '@/lib/data/storefront-config';
+import { getAllProducts, getStorefrontCollectionProducts } from '@/lib/shopify/api';
 import { CollectionView, type CollectionKind } from '@/components/sections/CollectionView';
+
+export const revalidate = 300;
 
 function resolveCollection(handle: string): { kind: CollectionKind; value: string; title: string } | null {
   if (handle === 'all') return { kind: 'all', value: 'all', title: 'All products' };
@@ -62,5 +65,17 @@ export default async function CollectionPage({
   const resolved = resolveCollection(decodeURIComponent(handle));
   if (!resolved) notFound();
 
-  return <CollectionView kind={resolved.kind} value={resolved.value} />;
+  const [products, allProducts] = await Promise.all([
+    getStorefrontCollectionProducts(resolved.kind, resolved.value),
+    resolved.kind === 'venue' ? getAllProducts() : Promise.resolve(undefined),
+  ]);
+
+  return (
+    <CollectionView
+      kind={resolved.kind}
+      value={resolved.value}
+      products={products}
+      allProducts={allProducts}
+    />
+  );
 }

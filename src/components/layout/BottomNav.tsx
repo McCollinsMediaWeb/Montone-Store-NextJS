@@ -4,11 +4,14 @@ import React from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useStore } from '@/components/common/StoreProvider';
+import { useCart } from '@/components/cart/CartProvider';
 import { IconBag, IconCalc, IconCup, IconGrid, IconHome, IconLeaf, IconList } from '@/components/common/Icons';
 
 export function BottomNav() {
   const pathname = usePathname();
   const { isTrade, quote } = useStore();
+  const { cart } = useCart();
+  const cartCount = cart?.totalQuantity || 0;
 
   // PDP renders its own sticky add-to-cart bar
   if (pathname.startsWith('/products/')) return null;
@@ -57,6 +60,7 @@ export function BottomNav() {
       </Link>
       <Link href="/cart" aria-current={isCart ? 'page' : undefined}>
         <IconBag />Cart
+        {cartCount > 0 ? <span className="badge">{cartCount}</span> : null}
       </Link>
     </nav>
   );

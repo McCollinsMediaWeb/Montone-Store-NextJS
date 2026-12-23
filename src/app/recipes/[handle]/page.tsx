@@ -3,7 +3,12 @@ import React from 'react';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { RECIPES, getRecipeByHandle } from '@/lib/data/recipes';
-import { RECIPE_CATEGORIES } from '@/lib/data/storefront-config';
+import { RECIPE_CATEGORIES, REC_HAS_PACK, REC_NO_BADGE } from '@/lib/data/storefront-config';
+import { getAllProducts, getMainRecipeProduct, matchRecipeProducts } from '@/lib/shopify/api';
+import { RecipeProductBadge } from '@/components/product/RecipeProductBadge';
+import { ProductCard } from '@/components/product/ProductCard';
+
+export const revalidate = 300;
 
 export function generateStaticParams() {
   return RECIPES.map((r) => ({ handle: r.h }));
@@ -33,9 +38,17 @@ export default async function RecipeDetailPage({
   const recipe = getRecipeByHandle(handle);
   if (!recipe) notFound();
 
+  const allProducts = await getAllProducts();
+  const matchedProducts = matchRecipeProducts(recipe, allProducts);
+  const mainProduct = getMainRecipeProduct(recipe, matchedProducts);
+
   const [title, sub] = recipe.t.split(' — ');
   const more = RECIPES.filter((x) => x.blog === recipe.blog && x.h !== recipe.h).slice(0, 4);
   const categoryLabel = RECIPE_CATEGORIES[recipe.blog] || '';
+
+  const hideBadge =
+    [...REC_HAS_PACK].some((prefix) => recipe.t.toLowerCase().startsWith(prefix.toLowerCase())) ||
+    REC_NO_BADGE.some((prefix) => recipe.h.startsWith(prefix));
 
   return (
     <div className="wrap">
@@ -52,7 +65,7 @@ export default async function RecipeDetailPage({
           {recipe.img ? (
             <img src={recipe.img} alt={title} fetchPriority="high" decoding="async" />
           ) : null}
-          {/* Phase 4 integration boundary: Floating "Made with" product badge (respecting REC_HAS_PACK & REC_NO_BADGE) */}
+          {mainProduct && !hideBadge ? <RecipeProductBadge product={mainProduct} /> : null}
         </div>
         <div className="rp-t">
           <span className="kick">{categoryLabel}</span>
@@ -62,7 +75,20 @@ export default async function RecipeDetailPage({
         </div>
       </article>
 
-      {/* Phase 4 integration boundary: "Shop the ingredients" / "Add the ingredients to your quote" product grid */}
+      {matchedProducts.length > 0 ? (
+        <section className="s">
+          <div className="sh">
+            <div>
+              <h2>Shop the ingredients</h2>
+            </div>
+          </div>
+          <div className="grid">
+            {matchedProducts.map((p) => (
+              <ProductCard key={p.id} product={p} />
+            ))}
+          </div>
+        </section>
+      ) : null}
 
       {more.length > 0 ? (
         <section className="s" style={{ paddingTop: 0 }}>

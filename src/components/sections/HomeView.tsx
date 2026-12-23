@@ -1,17 +1,21 @@
 'use client';
 
-import React from 'react';
+import React, { useMemo, useState } from 'react';
 import Link from 'next/link';
+import type { Product } from '@/lib/shopify/types';
 import {
+  BUNDLES,
   CATEGORIES,
   EXTRA_IMAGES,
   FEATURED_RECIPE_TITLES,
   HERO_HOME,
   HERO_TRADE,
+  HOME_BEST_HANDLES,
   PLANNER_LINES,
   PROMO_SLIDES,
   PURPOSES,
   RECIPE_CATEGORIES,
+  TRADE_BEST_HANDLES,
   VENUE_MAP,
 } from '@/lib/data/storefront-config';
 import { getRecipeByTitleStart } from '@/lib/data/recipes';
@@ -20,7 +24,8 @@ import { HeroCarousel } from '@/components/common/HeroCarousel';
 import { BrandStrip } from '@/components/common/BrandStrip';
 import { StoryBlock } from '@/components/common/StoryBlock';
 import { VenueTiles } from '@/components/common/VenueTiles';
-import { CASE_SIZE, waLink } from '@/lib/utils/format';
+import { ProductCard } from '@/components/product/ProductCard';
+import { CASE_SIZE, formatMoney, waLink } from '@/lib/utils/format';
 
 function CategoryRail() {
   const { isTrade } = useStore();
@@ -61,18 +66,50 @@ function PurposeTiles() {
 function calculateCafeExampleCases(): number {
   const cafe = VENUE_MAP.cafe;
   return PLANNER_LINES.reduce((total, line) => {
-    const servings = Math.round((cafe.orders * (cafe.mix[line.key] || 0)) / 100 * 7);
+    const servings = Math.round(((cafe.orders * (cafe.mix[line.key] || 0)) / 100) * 7);
     const perDelivery = ((servings * line.dose) / line.size) * 1.1;
     return total + (perDelivery > 0 ? Math.ceil(perDelivery / CASE_SIZE) : 0);
   }, 0);
 }
 
-export function HomeView() {
+function bundlePriceDisplay(products: Product[]): React.ReactNode {
+  const prices = products.map((p) => parseFloat(p.priceRange.minVariantPrice.amount));
+  const allPriced = products.length > 0 && prices.every((n) => Number.isFinite(n) && n > 0);
+  if (!allPriced) return <span className="soon">Price coming soon</span>;
+  const total = prices.reduce((a, b) => a + b, 0);
+  return <span className="price">{formatMoney(total, products[0]?.priceRange.minVariantPrice.currencyCode || 'AED')}</span>;
+}
+
+export function HomeView({ products }: { products: Product[] }) {
   const { isTrade, setMode } = useStore();
+  const [tradeTab, setTradeTab] = useState<string>('all');
+
+  const byHandle = useMemo(() => new Map(products.map((p) => [p.handle, p])), [products]);
+  const brandCounts = useMemo(() => {
+    const counts: Record<string, number> = {};
+    products.forEach((p) => {
+      counts[p.brandKey] = (counts[p.brandKey] || 0) + 1;
+    });
+    return counts;
+  }, [products]);
+
+  const homeBest = useMemo(
+    () => HOME_BEST_HANDLES.map((h) => byHandle.get(h)).filter((p): p is Product => Boolean(p)),
+    [byHandle],
+  );
+
+  const tradeShown = useMemo(() => {
+    if (tradeTab === 'all') {
+      return TRADE_BEST_HANDLES.map((h) => byHandle.get(h)).filter((p): p is Product => Boolean(p)).slice(0, 8);
+    }
+    return products.filter((p) => p.categoryKey === tradeTab).slice(0, 8);
+  }, [tradeTab, byHandle, products]);
+
   const featuredRecipes = FEATURED_RECIPE_TITLES.map((t) => getRecipeByTitleStart(t)).filter(Boolean);
 
   if (isTrade) {
     const exampleCases = calculateCafeExampleCases();
+    const tradeTabs = [['all', 'Popular'], ...CATEGORIES.map((c) => [c.key, c.name])];
     return (
       <>
         <div className="wrap">
@@ -94,9 +131,31 @@ export function HomeView() {
                 <h2>Catalogue</h2>
                 <p>Add products to your quote list by the case.</p>
               </div>
-              <Link className="link" href="/collections/all?view=trade">View all</Link>
+              <Link className="link" href={tradeTab === 'all' ? '/collections/all?view=trade' : `/collections/${tradeTab}?view=trade`}>
+                View all
+              </Link>
             </div>
-            <CategoryRail />
+            <div className="tabs" role="tablist" aria-label="Categories">
+              {tradeTabs.map(([k, label]) => (
+                <button
+                  key={k}
+                  type="button"
+                  className="tab"
+                  role="tab"
+                  aria-selected={k === tradeTab}
+                  onClick={() => setTradeTab(k)}
+                >
+                  {label}
+                </button>
+              ))}
+            </div>
+            {tradeShown.length > 0 ? (
+              <div className="grid" style={{ marginTop: 20 }}>
+                {tradeShown.map((p) => (
+                  <ProductCard key={p.id} product={p} forceTrade />
+                ))}
+              </div>
+            ) : null}
           </div>
         </section>
 
@@ -149,7 +208,7 @@ export function HomeView() {
           </div>
         </section>
 
-        <BrandStrip />
+        <BrandStrip counts={brandCounts} />
         <StoryBlock />
 
         <section className="s" style={{ paddingTop: 0 }}>
@@ -196,7 +255,7 @@ export function HomeView() {
         <HeroCarousel slides={PROMO_SLIDES} useH2 />
       </section>
 
-      <BrandStrip />
+      <BrandStrip counts={brandCounts} />
 
       <section className="s" style={{ paddingTop: 0 }}>
         <div className="wrap">
@@ -207,6 +266,71 @@ export function HomeView() {
             </div>
           </div>
           <PurposeTiles />
+        </div>
+      </section>
+
+      {homeBest.length > 0 ? (
+        <section className="s" style={{ paddingTop: 0 }} id="best">
+          <div className="wrap">
+            <div className="sh">
+              <div>
+                <h2>Where to start</h2>
+                <p>Eight products from across the range.</p>
+              </div>
+              <Link className="link" href="/collections/all">Shop all</Link>
+            </div>
+            <div className="grid">
+              {homeBest.map((p) => (
+                <ProductCard key={p.id} product={p} />
+              ))}
+            </div>
+          </div>
+        </section>
+      ) : null}
+
+      <section className="s" style={{ paddingTop: 0 }}>
+        <div className="wrap">
+          <div className="sh">
+            <div>
+              <h2>Bundles</h2>
+              <p>Sets for coffee, mocktails and açai bowls.</p>
+            </div>
+          </div>
+          <div className="bundles">
+            {BUNDLES.map((b) => {
+              const bProducts = b.handles
+                .map((h) => byHandle.get(h))
+                .filter((p): p is Product => Boolean(p));
+              if (!bProducts.length) return null;
+              return (
+                <article key={b.name} className="bundle">
+                  <div className="st">
+                    {bProducts.map((p) =>
+                      p.images[0]?.url ? (
+                        <img
+                          key={p.id}
+                          src={`${p.images[0].url}${p.images[0].url.includes('?') ? '&' : '?'}width=400`}
+                          alt={p.title}
+                          loading="lazy"
+                        />
+                      ) : null,
+                    )}
+                  </div>
+                  <div>
+                    <b>{b.name}</b>
+                    <ul>
+                      {bProducts.map((p) => (
+                        <li key={p.id}>{p.title}</li>
+                      ))}
+                    </ul>
+                    <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 8, flexWrap: 'wrap' }}>
+                      {bundlePriceDisplay(bProducts)}
+                    </div>
+                  </div>
+                </article>
+              );
+            })}
+          </div>
         </div>
       </section>
 

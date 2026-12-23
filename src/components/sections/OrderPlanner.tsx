@@ -2,17 +2,20 @@
 
 import React, { useMemo, useState } from 'react';
 import { useRouter } from 'next/navigation';
+import type { Product } from '@/lib/shopify/types';
 import { PLANNER_LINES, VENUES, VENUE_MAP } from '@/lib/data/storefront-config';
-import { CASE_SIZE } from '@/lib/utils/format';
+import { CASE_SIZE, packLabelFrom, shortTitle } from '@/lib/utils/format';
 import { useStore } from '@/components/common/StoreProvider';
 
 interface OrderPlannerProps {
   initialVenue?: string;
+  products?: Product[];
 }
 
-export function OrderPlanner({ initialVenue = 'cafe' }: OrderPlannerProps) {
+export function OrderPlanner({ initialVenue = 'cafe', products = [] }: OrderPlannerProps) {
   const router = useRouter();
   const { addQuoteItem, setMode, showToast } = useStore();
+  const byHandle = useMemo(() => new Map(products.map((p) => [p.handle, p])), [products]);
 
   const startVenue = VENUE_MAP[initialVenue] || VENUE_MAP.cafe;
   const [venueKey, setVenueKey] = useState(startVenue.key);
@@ -55,7 +58,8 @@ export function OrderPlanner({ initialVenue = 'cafe' }: OrderPlannerProps) {
     rows.forEach((row) => {
       for (let i = 0; i < row.cases; i += 1) {
         const handle = row.handles[i % row.handles.length];
-        const label = handle
+        const live = byHandle.get(handle);
+        const fallbackLabel = handle
           .split('-')
           .map((w) => w.charAt(0).toUpperCase() + w.slice(1))
           .join(' ');
@@ -63,10 +67,10 @@ export function OrderPlanner({ initialVenue = 'cafe' }: OrderPlannerProps) {
           {
             id: handle,
             handle,
-            title: label,
-            sku: '',
-            packLabel: `Sold by the case · ${row.packNoun}`,
-            imageUrl: '',
+            title: live ? live.title : fallbackLabel,
+            sku: live?.variants[0]?.sku || '',
+            packLabel: live ? packLabelFrom(live.sizeLabel, live.packNoun) : `Sold by the case · ${row.packNoun}`,
+            imageUrl: live?.images[0]?.url || '',
           },
           1,
         );
@@ -210,7 +214,14 @@ export function OrderPlanner({ initialVenue = 'cafe' }: OrderPlannerProps) {
               <tr key={row.key} className={row.cases ? '' : 'zero'}>
                 <td>
                   {row.name}
-                  <small>{row.handles.map((h) => h.replace(/^montone-/, '').replace(/-/g, ' ')).join(', ')}</small>
+                  <small>
+                    {row.handles
+                      .map((h) => {
+                        const live = byHandle.get(h);
+                        return live ? shortTitle(live.title) : h.replace(/^montone-/, '').replace(/-/g, ' ');
+                      })
+                      .join(', ')}
+                  </small>
                 </td>
                 <td>{row.serv.toLocaleString()}</td>
                 <td>
