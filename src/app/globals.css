@@ -1098,3 +1098,301 @@ body.has-atc .wafloat{bottom:calc(84px + env(safe-area-inset-bottom,0px))}
 .ft h4{font-size:14px;color:var(--ink);font-weight:700}
 .rp-prod small{font-size:12px;font-weight:600}
 .modebar .segl{font-size:13px;font-weight:700}
+
+/* =========================================================
+   v24 Next.js polish: link resets, uniform spacing,
+   typography rhythm & smooth micro-animations
+   ========================================================= */
+
+/* 1. Eliminate browser-default blue underlined links on <Link> / <a> */
+a.cat,
+a.ptile,
+a.venue,
+a.brand,
+a.card .ph,
+.card a.ph,
+.card a.nm,
+a.rcard2,
+a.rp-prod,
+a.logo,
+.nav a,
+.bnav a,
+.tabs a.tab,
+.crumb a,
+.menu-l a,
+.ft-cols a,
+.cbox a:not(.btn):not(.link),
+.dl a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.card a.nm {
+  color: var(--ink);
+  text-decoration: none;
+  display: block;
+  line-height: 1.32;
+}
+.card a.nm:hover { color: var(--red); }
+
+a.ptile b { color: var(--ink); line-height: 1.28; }
+a.ptile span { color: var(--mute); line-height: 1.42; }
+a.cat span { color: var(--ink); line-height: 1.3; }
+a.venue .vt b { color: var(--ink); line-height: 1.28; }
+a.venue .vt span { color: var(--mute); line-height: 1.4; }
+a.brand small { color: var(--mute); line-height: 1.38; }
+a.rcard2 b { color: var(--ink); line-height: 1.3; }
+a.rcard2 small { color: var(--mute); line-height: 1.35; }
+.crumb a { color: var(--mute); }
+.crumb a:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
+.nav a:hover { color: var(--red); }
+.ft-cols a:hover { color: var(--red); }
+.menu-l a { display: flex; align-items: center; justify-content: space-between; }
+.menu-l a:hover { color: var(--red); }
+.tabs a.tab { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+.bnav a { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; position: relative; font-size: 11px; color: var(--mute); padding: 8px 4px; }
+.bnav a[aria-current="page"] { color: var(--ink); font-weight: 700; }
+.bnav a svg { width: 20px; height: 20px; }
+.link { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
+.link:hover { color: var(--red); }
+
+/* 2. Uniform vertical spacing & typographic rhythm */
+section.s {
+  padding-block: 40px;
+}
+@container vp (min-width: 760px) {
+  section.s {
+    padding-block: 56px;
+  }
+}
+.hero {
+  padding-block: 16px 20px;
+}
+@container vp (min-width: 760px) {
+  .hero {
+    padding-block: 24px 28px;
+  }
+}
+.promo-hero {
+  padding-block: 0;
+  margin-block: 8px 0;
+}
+.sh {
+  margin-bottom: 20px;
+  align-items: flex-end;
+}
+.sh h2 {
+  line-height: 1.18;
+}
+.sh p {
+  margin-top: 6px;
+  line-height: 1.45;
+}
+.lhead {
+  padding-block: 10px 18px;
+}
+.lhead h1 {
+  line-height: 1.15;
+}
+.lhead p {
+  margin-top: 8px;
+  line-height: 1.5;
+}
+.crumb {
+  padding-block: 16px 6px;
+  line-height: 1.4;
+}
+
+/* Uniform product card height & bottom-aligned footer */
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  height: 100%;
+}
+.card .nm {
+  margin-top: 2px;
+  line-height: 1.32;
+}
+.card .meta {
+  line-height: 1.4;
+  min-height: 1.4em;
+}
+.card .card-foot {
+  margin-top: auto;
+  padding-top: 4px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+.card .qadd,
+.card .qin {
+  margin-top: auto;
+}
+
+/* Uniform purpose, venue & recipe tile spacing */
+a.ptile {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+a.ptile i {
+  margin-bottom: 6px;
+}
+a.venue .vt {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+a.rcard2 {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+a.rcard2 i {
+  margin-bottom: 4px;
+}
+
+/* 3. Smooth, refined animations & micro-interactions */
+@keyframes mtFadeUp {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes mtSlideInRight {
+  from { opacity: 0; transform: translateX(28px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+@keyframes mtSlideInLeft {
+  from { opacity: 0; transform: translateX(-28px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+@keyframes mtFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes mtSlideUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.hs.on .ht-in {
+  animation: mtFadeUp 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.card,
+.ptile,
+.venue,
+.brand,
+.bundle,
+.rcard2,
+.cat {
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease;
+}
+
+.card:hover .ph img,
+.ptile:hover i img,
+.venue:hover .vi img,
+.rcard2:hover i img,
+.cat:hover i img {
+  transform: scale(1.045);
+}
+
+.card .ph img,
+.ptile i img,
+.venue .vi img,
+.rcard2 i img,
+.cat i img {
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ptile:hover,
+.venue:hover,
+.brand:hover,
+.bundle:hover,
+.rcard2:hover {
+  transform: translateY(-3px);
+}
+
+.card:hover .ph {
+  box-shadow: 0 10px 28px -16px rgba(0, 0, 0, 0.22);
+}
+
+.brand:hover,
+.bundle:hover {
+  box-shadow: 0 12px 30px -18px rgba(0, 0, 0, 0.2);
+}
+
+.btn,
+.qadd,
+.tab,
+.chip,
+.ib,
+.seg button {
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.16s ease, box-shadow 0.2s ease;
+}
+
+.btn:active,
+.qadd:active,
+.ib:active,
+.chip:active {
+  transform: scale(0.97);
+}
+
+.wafloat {
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease;
+}
+.wafloat:hover {
+  transform: translateY(-3px) scale(1.06);
+  box-shadow: 0 12px 28px -8px rgba(31, 122, 48, 0.55);
+}
+
+.scrim {
+  animation: mtFadeIn 0.22s ease both;
+}
+.drawer {
+  animation: mtSlideInRight 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.drawer.left {
+  animation: mtSlideInLeft 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.sheet {
+  animation: mtSlideUp 0.26s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.toast {
+  animation: mtSlideUp 0.24s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.rp-prod {
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease;
+}
+.rp-prod:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 30px -12px rgba(0, 0, 0, 0.38);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hs.on .ht-in,
+  .scrim,
+  .drawer,
+  .drawer.left,
+  .sheet,
+  .toast {
+    animation: none !important;
+  }
+  .card,
+  .ptile,
+  .venue,
+  .brand,
+  .bundle,
+  .rcard2,
+  .cat,
+  .card .ph img,
+  .ptile i img,
+  .venue .vi img,
+  .rcard2 i img,
+  .cat i img,
+  .wafloat,
+  .rp-prod {
+    transition: none !important;
+  }
+}

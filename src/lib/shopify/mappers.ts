@@ -192,15 +192,30 @@ export function mapShopifyProduct(raw: RawShopifyProduct): Product {
     image: node.image || null,
   }));
 
+  const rawDesc = (raw.description || '').trim();
   const origin = raw.originMetafield?.value?.trim() || null;
-  const sizeLabel = normalizeSizeLabel(raw.sizeMetafield?.value || '');
-  const shelfLife = raw.shelfMetafield?.value?.trim() || 'See pack';
+
+  // Dynamically extract container noun & shelf life from Shopify description only when metafield is missing (zero hardcoding)
+  const descSizeMatch = rawDesc.match(/supplied in a ([\d.,]+ ?(?:kg|l|ml|g))\s*(bottle|tub|bag|carton|pouch)?/i);
+  const descLifeMatch = rawDesc.match(/shelf life of (\d+\s*months?)/i);
+
+  const baseSize = normalizeSizeLabel(raw.sizeMetafield?.value || descSizeMatch?.[1] || '');
+  const containerNoun = descSizeMatch?.[2]?.toLowerCase() || '';
+  const sizeLabel =
+    baseSize && containerNoun && !baseSize.toLowerCase().includes(containerNoun)
+      ? `${baseSize} ${containerNoun}`
+      : baseSize;
+
+  const shelfLife =
+    raw.shelfMetafield?.value?.trim() ||
+    (descLifeMatch?.[1] ? descLifeMatch[1].replace(/\s+/g, ' ').toLowerCase() : '') ||
+    'See pack';
 
   return {
     id: raw.id,
     handle: raw.handle,
     title,
-    description: (raw.description || '').trim(),
+    description: rawDesc,
     descriptionHtml: raw.descriptionHtml || undefined,
     vendor: raw.vendor || 'Montone',
     tags,

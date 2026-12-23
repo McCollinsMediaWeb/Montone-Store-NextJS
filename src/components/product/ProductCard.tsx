@@ -112,7 +112,7 @@ export function ProductCard({ product, forceTrade = false }: ProductCardProps) {
       ) : (
         <>
           <span className="meta">{metaParts.join(' · ')}</span>
-          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 8 }}>
+          <div className="card-foot">
             {priceInfo.hasPrice ? (
               <span className="price">
                 {formatMoney(priceInfo.amount, priceInfo.currency)}
