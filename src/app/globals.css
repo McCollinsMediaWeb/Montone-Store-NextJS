@@ -1158,24 +1158,37 @@ a.rcard2 small { color: var(--mute); line-height: 1.35; }
 
 /* 2. Uniform vertical spacing & typographic rhythm */
 section.s {
-  padding-block: 40px;
+  padding-block: 36px;
 }
 @container vp (min-width: 760px) {
   section.s {
-    padding-block: 56px;
+    padding-block: 44px;
   }
 }
 .hero {
-  padding-block: 16px 20px;
+  padding-block: 0 !important;
+}
+section.s.cats-s {
+  padding-top: 28px;
+  padding-bottom: 32px;
 }
 @container vp (min-width: 760px) {
-  .hero {
-    padding-block: 24px 28px;
+  section.s.cats-s {
+    padding-top: 36px;
+    padding-bottom: 40px;
   }
 }
 .promo-hero {
-  padding-block: 0;
-  margin-block: 8px 0;
+  padding-block: 0 !important;
+  margin-block: 0 !important;
+}
+.promo-hero + section.s {
+  padding-top: 32px;
+}
+@container vp (min-width: 760px) {
+  .promo-hero + section.s {
+    padding-top: 40px;
+  }
 }
 .sh {
   margin-bottom: 20px;
@@ -1201,6 +1214,98 @@ section.s {
 .crumb {
   padding-block: 16px 6px;
   line-height: 1.4;
+}
+
+/* Hide visible horizontal scrollbar on product rails while keeping smooth scroll */
+.rail {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  scroll-snap-type: x proximity;
+  padding-bottom: 10px;
+  gap: 16px;
+}
+.rail::-webkit-scrollbar {
+  display: none;
+}
+.rail .card {
+  scroll-snap-align: start;
+}
+
+/* Footer top & newsletter spacing (responsive, never congested) */
+.ft .wrap {
+  gap: 32px;
+  padding-block: 44px 28px;
+}
+.ft-top {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 28px;
+  padding-bottom: 28px;
+  border-bottom: 1px solid var(--line);
+}
+.ft-brand {
+  display: grid;
+  gap: 12px;
+  max-width: 46ch;
+}
+.ft-brand p {
+  margin: 0;
+  line-height: 1.55;
+}
+.ft-news {
+  display: grid;
+  gap: 12px;
+  width: 100%;
+  max-width: 440px;
+}
+.ft-news b {
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.3;
+}
+.ft .news {
+  display: flex;
+  gap: 10px;
+  align-items: stretch;
+  flex-wrap: nowrap;
+}
+.ft .news input {
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: 46px;
+  padding: 0 18px;
+}
+.ft .news button {
+  flex: 0 0 auto;
+  min-height: 46px;
+  padding: 0 24px;
+  white-space: nowrap;
+}
+.ft-cols {
+  gap: 28px 22px;
+}
+@container vp (min-width: 760px) {
+  .ft-top {
+    grid-template-columns: 1.15fr 1fr;
+    align-items: end;
+    gap: 48px;
+    padding-bottom: 36px;
+  }
+  .ft-news {
+    justify-self: end;
+  }
+  .ft-cols {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 32px;
+  }
+}
+@container vp (max-width: 420px) {
+  .ft .news {
+    flex-direction: column;
+  }
+  .ft .news button {
+    width: 100%;
+  }
 }
 
 /* Uniform product card height & bottom-aligned footer */
