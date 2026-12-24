@@ -132,23 +132,23 @@ export const HERO_HOME: HeroSlide[] = [
   {
     key: 'hero-home-1',
     alt: 'Montone caramel syrup and MilkLab oat milk',
-    eyebrow: 'For home kitchens',
-    headline: 'The syrups, pulps, açai and creams UAE cafés use',
+    eyebrow: 'For Home Kitchens',
+    headline: 'The Syrups, Pulps, Açai and Creams UAE Cafés Use',
     body: 'Order Montone products. We deliver everywhere in the UAE.',
     actions: [
-      { label: 'Shop all products', href: '/collections/all' },
-      { label: 'Shop for your café', action: 'mode-trade', ghost: true },
+      { label: 'Shop All Products', href: '/collections/all' },
+      { label: 'Shop for Your Café', action: 'mode-trade', ghost: true },
     ],
   },
   {
     key: 'hero-home-2',
     alt: 'Montone açai, mango pulp, syrup and pistachio cream',
-    eyebrow: 'Açai, pulps, creams and syrups',
-    headline: 'Make café-style açai bowls and smoothies at home',
+    eyebrow: 'Açai, Pulps, Creams and Syrups',
+    headline: 'Make Café-Style Açai Bowls and Smoothies at Home',
     body: 'Delivered everywhere in the UAE.',
     actions: [
-      { label: 'Shop açai', href: '/collections/acai' },
-      { label: 'Shop fruit pulps', href: '/collections/pulps', ghost: true },
+      { label: 'Shop Açai', href: '/collections/acai' },
+      { label: 'Shop Fruit Pulps', href: '/collections/pulps', ghost: true },
     ],
   },
 ];
@@ -158,34 +158,34 @@ export const HERO_TRADE: HeroSlide[] = [
     key: 'hero-cafe-1',
     dark: true,
     alt: 'MilkLab plant milks and Montone syrups',
-    eyebrow: 'For cafés, restaurants and hotels',
-    headline: 'Ingredients priced for your business',
+    eyebrow: 'For Cafés, Restaurants and Hotels',
+    headline: 'Ingredients Priced for Your Business',
     body: 'Send your list and Montone replies with your prices on WhatsApp. No account needed.',
     actions: [
-      { label: 'Browse the catalogue', href: '/collections/all?view=trade' },
-      { label: 'Plan quantities', href: '/pages/order-planner', ghost: true },
+      { label: 'Browse the Catalogue', href: '/collections/all?view=trade' },
+      { label: 'Plan Quantities', href: '/pages/order-planner', ghost: true },
     ],
   },
   {
     key: 'hero-cafe-2',
     alt: 'Montone açai, syrups and fruit pulps',
-    eyebrow: 'Free delivery and free samples',
-    headline: 'Get one quote for your whole menu',
+    eyebrow: 'Free Delivery and Free Samples',
+    headline: 'Get One Quote for Your Whole Menu',
     body: 'Syrups, pulps, açai and plant milks by the case.',
     actions: [
-      { label: 'Request a quote', href: '/pages/request-a-quote' },
-      { label: 'Browse the catalogue', href: '/collections/all?view=trade', ghost: true },
+      { label: 'Request a Quote', href: '/pages/request-a-quote' },
+      { label: 'Browse the Catalogue', href: '/collections/all?view=trade', ghost: true },
     ],
   },
 ];
 
 export const PROMO_SLIDES: HeroSlide[] = [
-  { key: 'promo-syrups', alt: 'Montone syrups with an iced latte and a mocktail', eyebrow: 'Montone syrups', headline: 'Flavour every latte, mocktail and shake', body: 'Vanilla, mango, mint, blue curaçao, passion fruit, blueberry and more.', actions: [{ label: 'Shop syrups', href: '/collections/syrups' }] },
-  { key: 'promo-pulps', darkAll: true, alt: 'Montone fruit purees with mango and strawberry smoothies', eyebrow: 'Montone fruit pulps', headline: 'Blend real fruit smoothies in minutes', body: 'Passion fruit, strawberry and mango, ready to pour.', actions: [{ label: 'Shop fruit pulps', href: '/collections/pulps' }] },
-  { key: 'promo-creams', alt: 'Montone sweet creams with a croissant, waffle and milkshake', eyebrow: 'Montone sweet creams', headline: 'Turn croissants, waffles and shakes into dessert', body: 'Hazelnut, biscuit, Ke Bueno, coconut crunch and peanut.', actions: [{ label: 'Shop sweet creams', href: '/collections/creams' }] },
-  { key: 'promo-acai', alt: 'Montone açai puree and classic granola with an açai bowl', eyebrow: 'Montone açai', headline: 'Make café-style açai bowls at home', body: 'Açai puree with guaraná and classic granola.', actions: [{ label: 'Shop açai', href: '/collections/acai' }] },
-  { key: 'promo-blends', alt: 'Montone matcha, beetroot and butterfly pea lattes', eyebrow: 'Montone speciality blends', headline: 'Make matcha, pink and blue lattes at home', body: 'Matcha, beetroot and butterfly pea powders.', actions: [{ label: 'Shop speciality blends', href: '/collections/blends' }] },
-  { key: 'promo-milk', dark: true, alt: 'MilkLab almond, macadamia, soy and oat milk with a flat white', eyebrow: 'MilkLab plant-based milks', headline: 'Get barista-style foam without dairy', body: 'Almond, macadamia, soy and oat, made for coffee.', actions: [{ label: 'Shop plant-based milks', href: '/collections/milk' }] },
+  { key: 'promo-syrups', alt: 'Montone syrups with an iced latte and a mocktail', eyebrow: 'Montone Syrups', headline: 'Flavour Every Latte, Mocktail and Shake', body: 'Vanilla, mango, mint, blue curaçao, passion fruit, blueberry and more.', actions: [{ label: 'Shop Syrups', href: '/collections/syrups' }] },
+  { key: 'promo-pulps', darkAll: true, alt: 'Montone fruit purees with mango and strawberry smoothies', eyebrow: 'Montone Fruit Pulps', headline: 'Blend Real Fruit Smoothies in Minutes', body: 'Passion fruit, strawberry and mango, ready to pour.', actions: [{ label: 'Shop Fruit Pulps', href: '/collections/pulps' }] },
+  { key: 'promo-creams', alt: 'Montone sweet creams with a croissant, waffle and milkshake', eyebrow: 'Montone Sweet Creams', headline: 'Turn Croissants, Waffles and Shakes into Dessert', body: 'Hazelnut, biscuit, Ke Bueno, coconut crunch and peanut.', actions: [{ label: 'Shop Sweet Creams', href: '/collections/creams' }] },
+  { key: 'promo-acai', alt: 'Montone açai puree and classic granola with an açai bowl', eyebrow: 'Montone Açai', headline: 'Make Café-Style Açai Bowls at Home', body: 'Açai puree with guaraná and classic granola.', actions: [{ label: 'Shop Açai', href: '/collections/acai' }] },
+  { key: 'promo-blends', alt: 'Montone matcha, beetroot and butterfly pea lattes', eyebrow: 'Montone Speciality Blends', headline: 'Make Matcha, Pink and Blue Lattes at Home', body: 'Matcha, beetroot and butterfly pea powders.', actions: [{ label: 'Shop Speciality Blends', href: '/collections/blends' }] },
+  { key: 'promo-milk', dark: true, alt: 'MilkLab almond, macadamia, soy and oat milk with a flat white', eyebrow: 'MilkLab Plant-Based Milks', headline: 'Get Barista-Style Foam Without Dairy', body: 'Almond, macadamia, soy and oat, made for coffee.', actions: [{ label: 'Shop Plant-Based Milks', href: '/collections/milk' }] },
 ];
 
 export const RECIPE_CATEGORIES: Record<string, string> = {
