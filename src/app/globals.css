@@ -1501,3 +1501,281 @@ a.rcard2 i {
     transition: none !important;
   }
 }
+
+/* =========================================================
+   v25 Premium Product Card polish & Add-to-Cart animation
+   (strictly scoped to .pcard)
+   ========================================================= */
+.card.pcard {
+  gap: 0;
+  height: 100%;
+  border-radius: 18px;
+}
+
+.card.pcard .ph {
+  position: relative;
+  background: #ffffff;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+  transition: border-color 0.25s ease, box-shadow 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Larger product pack framing with zero cropping across all shapes */
+.card.pcard .ph img {
+  position: absolute;
+  top: 3%;
+  left: 3%;
+  width: 94%;
+  height: 94%;
+  max-width: none;
+  max-height: none;
+  object-fit: contain;
+  object-position: center;
+  mix-blend-mode: normal;
+  transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.card.pcard .org {
+  position: absolute;
+  left: 10px;
+  top: 10px;
+  z-index: 1;
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(4px);
+  border: 1px solid rgba(0, 0, 0, 0.06);
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  line-height: 1;
+  padding: 5px 10px;
+  color: var(--ink2);
+}
+
+.pcard-body {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  padding-top: 12px;
+  gap: 4px;
+}
+
+.card.pcard a.nm {
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.32;
+  color: var(--ink);
+  text-decoration: none;
+  padding: 0;
+  margin: 0;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  min-height: calc(2 * 1.32em);
+  height: auto;
+  transition: color 0.2s ease;
+}
+
+.card.pcard .meta {
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--mute);
+  line-height: 1.35;
+  min-height: 1.35em;
+  margin: 2px 0 0;
+}
+
+.card.pcard .card-foot {
+  margin-top: auto;
+  padding-top: 10px;
+  min-height: 50px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.pcard-trade-foot {
+  margin-top: auto;
+  padding-top: 10px;
+}
+
+.pcard-price {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--ink);
+  letter-spacing: -0.01em;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.2;
+}
+
+.card.pcard .soon {
+  font-size: 13px;
+  color: var(--mute);
+  font-weight: 500;
+  line-height: 1.25;
+}
+
+/* Add to Cart circular -> loading -> checkmark pill button */
+@keyframes pcardSpin {
+  to { transform: rotate(360deg); }
+}
+@keyframes pcardPop {
+  0% { transform: scale(0.6); opacity: 0; }
+  65% { transform: scale(1.12); opacity: 1; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+.pcard-atc {
+  flex: 0 0 auto;
+  height: 40px;
+  min-width: 40px;
+  padding: 0 10px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: #ffffff;
+  color: var(--ink);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  cursor: pointer;
+  white-space: nowrap;
+  font-size: 12.5px;
+  font-weight: 700;
+  line-height: 1;
+  transition:
+    background-color 0.22s ease,
+    border-color 0.22s ease,
+    color 0.22s ease,
+    min-width 0.26s cubic-bezier(0.22, 1, 0.36, 1),
+    padding 0.26s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.16s ease,
+    box-shadow 0.22s ease;
+}
+
+.pcard-atc svg {
+  width: 18px;
+  height: 18px;
+  flex: none;
+}
+
+.pcard-atc:active:not(:disabled) {
+  transform: scale(0.94);
+}
+
+.pcard-atc.is-loading {
+  cursor: wait;
+  border-color: var(--ink);
+  background: var(--soft);
+}
+
+.pcard-spin {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  border: 2px solid rgba(22, 21, 20, 0.18);
+  border-top-color: var(--ink);
+  animation: pcardSpin 0.65s linear infinite;
+}
+
+.pcard-atc.is-added {
+  min-width: 86px;
+  padding: 0 12px;
+  background: var(--green);
+  border-color: var(--green);
+  color: #ffffff;
+}
+
+.pcard-check {
+  animation: pcardPop 0.32s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.pcard-atc-lbl {
+  animation: pcardPop 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.pcard-atc.is-error {
+  background: var(--red);
+  border-color: var(--red);
+  color: #ffffff;
+}
+
+/* Desktop hover polish only on fine-pointer devices (never sticky on mobile) */
+@media (hover: hover) and (pointer: fine) {
+  .card.pcard:hover .ph {
+    border-color: #d0ccc4;
+    box-shadow: 0 14px 32px -18px rgba(0, 0, 0, 0.2);
+  }
+  .card.pcard:hover .ph img {
+    transform: scale(1.055);
+  }
+  .card.pcard:hover a.nm {
+    color: var(--red);
+  }
+  .pcard-atc.is-idle:hover {
+    background: var(--ink);
+    border-color: var(--ink);
+    color: #ffffff;
+    box-shadow: 0 6px 14px -8px rgba(0, 0, 0, 0.35);
+  }
+}
+
+/* Mobile compact sizing */
+@container vp (max-width: 759px) {
+  .card.pcard .org {
+    left: 7px;
+    top: 7px;
+    font-size: 10px;
+    padding: 4px 8px;
+  }
+  .pcard-body {
+    padding-top: 9px;
+  }
+  .card.pcard a.nm {
+    font-size: 14px;
+    line-height: 1.3;
+    min-height: calc(2 * 1.3em);
+  }
+  .card.pcard .meta {
+    font-size: 11.5px;
+  }
+  .card.pcard .card-foot {
+    padding-top: 8px;
+    min-height: 44px;
+  }
+  .pcard-price {
+    font-size: 14.5px;
+  }
+  .pcard-atc {
+    height: 36px;
+    min-width: 36px;
+    padding: 0 8px;
+  }
+  .pcard-atc svg {
+    width: 16px;
+    height: 16px;
+  }
+  .pcard-atc.is-added {
+    min-width: 76px;
+    padding: 0 10px;
+    font-size: 11.5px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card.pcard .ph,
+  .card.pcard .ph img,
+  .card.pcard a.nm,
+  .pcard-atc {
+    transition: none !important;
+  }
+  .pcard-spin,
+  .pcard-check,
+  .pcard-atc-lbl {
+    animation: none !important;
+  }
+}
