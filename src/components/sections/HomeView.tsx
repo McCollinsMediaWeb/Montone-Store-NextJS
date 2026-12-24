@@ -133,7 +133,7 @@ export function HomeView({ products }: { products: Product[] }) {
                 <p>Add products to your quote list by the case.</p>
               </div>
               <Link className="link" href={tradeTab === 'all' ? '/collections/all?view=trade' : `/collections/${tradeTab}?view=trade`}>
-                View all
+                View All
               </Link>
             </div>
             <div className="tabs" role="tablist" aria-label="Categories">
@@ -162,14 +162,14 @@ export function HomeView({ products }: { products: Product[] }) {
 
         <section className="s" style={{ paddingTop: 0 }} id="how">
           <div className="wrap">
-            <div className="sh"><div><h2>How quotes work</h2></div></div>
+            <div className="sh"><div><h2>How Quotes Work</h2></div></div>
             <ol className="steps" style={{ padding: 0, margin: 0 }}>
               <li><div><b>Build your list</b><span>Add products by the case from the catalogue, or let the order planner suggest quantities.</span></div></li>
               <li><div><b>Send it with your business details</b><span>Your business name and a contact number. No account or password.</span></div></li>
               <li><div><b>Get your prices</b><span>Montone replies on WhatsApp within one working day. Confirm the quote and delivery is booked.</span></div></li>
             </ol>
             <div className="how-start">
-              <Link className="btn lg" href="/collections/all?view=trade">Start a quote list</Link>
+              <Link className="btn lg" href="/collections/all?view=trade">Start a Quote List</Link>
             </div>
           </div>
         </section>
@@ -178,7 +178,7 @@ export function HomeView({ products }: { products: Product[] }) {
           <div className="wrap">
             <div className="sh">
               <div>
-                <h2>Shop by venue</h2>
+                <h2>Shop by Venue</h2>
                 <p>A starter range picked for how your kitchen works.</p>
               </div>
             </div>
@@ -190,7 +190,7 @@ export function HomeView({ products }: { products: Product[] }) {
           <div className="wrap">
             <div className="pl-teaser">
               <div>
-                <h2>Work out how much to order</h2>
+                <h2>Work Out How Much to Order</h2>
                 <p className="muted" style={{ margin: '8px 0 0', maxWidth: '52ch' }}>
                   Enter your orders per day and your menu. The planner works out cases per delivery and adds
                   them to your quote list.
@@ -203,7 +203,7 @@ export function HomeView({ products }: { products: Product[] }) {
                     <b>{exampleCases} cases a week</b>
                   </span>
                 </div>
-                <Link className="btn" href="/pages/order-planner">Open the order planner</Link>
+                <Link className="btn" href="/pages/order-planner">Open the Order Planner</Link>
               </div>
             </div>
           </div>
@@ -216,7 +216,7 @@ export function HomeView({ products }: { products: Product[] }) {
           <div className="wrap">
             <div className="band">
               <div>
-                <h2>Free samples for new menus</h2>
+                <h2>Free Samples for New Menus</h2>
                 <p>Ask for samples and recipe cards for your team on WhatsApp.</p>
               </div>
               <a
@@ -225,7 +225,7 @@ export function HomeView({ products }: { products: Product[] }) {
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                Request samples
+                Request Samples
               </a>
             </div>
           </div>
@@ -245,8 +245,8 @@ export function HomeView({ products }: { products: Product[] }) {
       <section className="s cats-s">
         <div className="wrap">
           <div className="sh">
-            <div><h2>Shop by category</h2></div>
-            <Link className="link" href="/collections/all">Shop all</Link>
+            <div><h2>Shop by Category</h2></div>
+            <Link className="link" href="/collections/all">Shop All</Link>
           </div>
           <CategoryRail />
         </div>
@@ -262,7 +262,7 @@ export function HomeView({ products }: { products: Product[] }) {
         <div className="wrap">
           <div className="sh">
             <div>
-              <h2>Shop by purpose</h2>
+              <h2>Shop by Purpose</h2>
               <p>Start from what you want to make.</p>
             </div>
           </div>
@@ -275,10 +275,10 @@ export function HomeView({ products }: { products: Product[] }) {
           <div className="wrap">
             <div className="sh">
               <div>
-                <h2>Where to start</h2>
+                <h2>Where to Start</h2>
                 <p>Eight products from across the range.</p>
               </div>
-              <Link className="link" href="/collections/all">Shop all</Link>
+              <Link className="link" href="/collections/all">Shop All</Link>
             </div>
             <div className="grid">
               {homeBest.map((p) => (
@@ -339,11 +339,11 @@ export function HomeView({ products }: { products: Product[] }) {
         <div className="wrap">
           <div className="season">
             <div className="t">
-              <h2>Pistachio lattes for cooler evenings</h2>
+              <h2>Pistachio Lattes for Cooler Evenings</h2>
               <p>Stir a spoon of Montone pistachio cream into steamed MilkLab oat.</p>
               <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap', alignItems: 'center' }}>
-                <Link className="btn sm" href="/products/montone-pistachio-cream-30">See pistachio cream</Link>
-                <Link className="link" href="/products/milklab-oat-milk">See oat milk</Link>
+                <Link className="btn sm" href="/products/montone-pistachio-cream-30">See Pistachio Cream</Link>
+                <Link className="link" href="/products/milklab-oat-milk">See Oat Milk</Link>
               </div>
             </div>
             <div className="im photo">
@@ -362,10 +362,10 @@ export function HomeView({ products }: { products: Product[] }) {
         <div className="wrap">
           <div className="sh">
             <div>
-              <h2>Recipes from the Montone kitchen</h2>
+              <h2>Recipes from the Montone Kitchen</h2>
               <p>Drinks and desserts made with Montone products.</p>
             </div>
-            <Link className="link" href="/recipes">All recipes</Link>
+            <Link className="link" href="/recipes">All Recipes</Link>
           </div>
           <div className="recipes">
             {featuredRecipes.map((r) =>
@@ -391,14 +391,14 @@ export function HomeView({ products }: { products: Product[] }) {
         <div className="wrap">
           <div className="band">
             <div>
-              <h2>Trade prices for cafés and restaurants</h2>
+              <h2>Trade Prices for Cafés and Restaurants</h2>
               <p>
                 Switch to café view, add products by the case and send the list. Montone replies with prices
                 for your business.
               </p>
             </div>
             <button type="button" className="btn" onClick={() => setMode('trade')}>
-              Get a trade quote
+              Get a Trade Quote
             </button>
           </div>
         </div>

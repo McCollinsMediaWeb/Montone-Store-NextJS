@@ -35,7 +35,7 @@ export function RecipesView() {
               aria-selected={k === selectedCat}
               onClick={() => setSelectedCat(k)}
             >
-              {k === 'all' ? 'All recipes' : RECIPE_CATEGORIES[k]}
+              {k === 'all' ? 'All Recipes' : RECIPE_CATEGORIES[k]}
               <small>{count}</small>
             </button>
           );

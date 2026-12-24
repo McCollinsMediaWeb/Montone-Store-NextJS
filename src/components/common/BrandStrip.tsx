@@ -8,7 +8,7 @@ export function BrandStrip({ counts }: { counts?: Record<string, number> }) {
       <div className="wrap">
         <div className="sh">
           <div>
-            <h2>Our brands</h2>
+            <h2>Our Brands</h2>
             <p>Montone&apos;s own range and the brands it distributes in the UAE.</p>
           </div>
         </div>

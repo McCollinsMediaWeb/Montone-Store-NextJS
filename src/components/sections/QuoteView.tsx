@@ -107,7 +107,7 @@ export function QuoteView() {
               <IconChat /> {sent.delivered ? 'Also send on WhatsApp' : 'Send on WhatsApp'}
             </a>
             <Link className={sent.delivered ? 'btn' : 'btn ghost'} href="/collections/all?view=trade">
-              Back to catalogue
+              Back to Catalogue
             </Link>
           </div>
         </div>
@@ -119,14 +119,14 @@ export function QuoteView() {
     return (
       <div className="wrap">
         <div className="panel" style={{ textAlign: 'center', justifyItems: 'center' }}>
-          <h1>Request a quote</h1>
+          <h1>Request a Quote</h1>
           <p className="muted" style={{ margin: 0, maxWidth: '44ch' }}>
             Your quote list is empty. Add products by the case from the catalogue, or let the order planner
             suggest quantities.
           </p>
           <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap', justifyContent: 'center' }}>
-            <Link className="btn" href="/collections/all?view=trade">Browse the catalogue</Link>
-            <Link className="btn ghost" href="/pages/order-planner">Order planner</Link>
+            <Link className="btn" href="/collections/all?view=trade">Browse the Catalogue</Link>
+            <Link className="btn ghost" href="/pages/order-planner">Order Planner</Link>
           </div>
         </div>
       </div>
@@ -222,7 +222,7 @@ export function QuoteView() {
         <span>Request a quote</span>
       </nav>
       <div className="lhead">
-        <h1>Request a quote</h1>
+        <h1>Request a Quote</h1>
         <p className="muted">
           Send your list with your business details. No account needed. Montone replies with your prices
           within one working day.
@@ -425,7 +425,7 @@ export function QuoteView() {
           ) : null}
 
           <button className="btn block" type="submit" disabled={sending}>
-            {sending ? 'Sending…' : 'Send quote request'}
+            {sending ? 'Sending…' : 'Send Quote Request'}
           </button>
           <p className="fine" style={{ margin: 0 }}>
             Montone uses these details only to reply to this request.

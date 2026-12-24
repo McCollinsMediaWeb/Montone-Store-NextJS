@@ -36,7 +36,7 @@ export function CartDrawer() {
       <div className="scrim" onClick={() => setDrawerOpen(false)} />
       <aside className="drawer" role="dialog" aria-label="Cart">
         <div className="dh">
-          <h3>Your cart</h3>
+          <h3>Your Cart</h3>
           <button type="button" className="ib" onClick={() => setDrawerOpen(false)} aria-label="Close">
             <IconClose />
           </button>
@@ -57,7 +57,7 @@ export function CartDrawer() {
             <div className="empty">
               <span>Your cart is empty.</span>
               <Link className="btn sm" href="/collections/all" onClick={() => setDrawerOpen(false)}>
-                Shop all products
+                Shop All Products
               </Link>
             </div>
           ) : (
@@ -152,7 +152,7 @@ export function CartDrawer() {
               onClick={() => setDrawerOpen(false)}
               style={{ textAlign: 'center', fontSize: 13 }}
             >
-              View full cart
+              View Full Cart
             </Link>
             <p className="fine" style={{ margin: 0, textAlign: 'center' }}>
               You&apos;ll pay on Montone&apos;s secure Shopify checkout. Questions?{' '}

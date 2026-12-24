@@ -102,7 +102,7 @@ export function StoryView() {
               <p>Tell us about your café, hotel or restaurant and we will put together a quote for your menu.</p>
             </div>
             <button type="button" className="btn" onClick={goTradeHome}>
-              Get a trade quote
+              Get a Trade Quote
             </button>
           </div>
         </div>

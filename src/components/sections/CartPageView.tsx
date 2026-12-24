@@ -21,8 +21,8 @@ export function CartPageView() {
             In café view, products are added by the case to your quote list rather than a retail cart.
           </p>
           <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap', justifyContent: 'center' }}>
-            <Link className="btn" href="/pages/request-a-quote">Open quote list</Link>
-            <Link className="btn ghost" href="/pages/order-planner">Order planner</Link>
+            <Link className="btn" href="/pages/request-a-quote">Open Quote List</Link>
+            <Link className="btn ghost" href="/pages/order-planner">Order Planner</Link>
           </div>
         </div>
       </div>
@@ -33,7 +33,7 @@ export function CartPageView() {
     return (
       <div className="wrap">
         <div className="panel" style={{ textAlign: 'center', justifyItems: 'center' }}>
-          <h1>Your cart</h1>
+          <h1>Your Cart</h1>
           <p className="muted" style={{ margin: 0 }}>Loading your cart…</p>
         </div>
       </div>
@@ -46,13 +46,13 @@ export function CartPageView() {
     return (
       <div className="wrap">
         <div className="panel" style={{ textAlign: 'center', justifyItems: 'center' }}>
-          <h1>Your cart</h1>
+          <h1>Your Cart</h1>
           {error ? <p className="ferr" role="alert" style={{ margin: 0 }}>{error}</p> : null}
           <p className="muted" style={{ margin: 0, maxWidth: '48ch' }}>
             Your cart is empty. Browse our syrups, fruit pulps, sweet creams, açai and barista milks.
           </p>
           <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap', justifyContent: 'center' }}>
-            <Link className="btn" href="/collections/all">Browse products</Link>
+            <Link className="btn" href="/collections/all">Browse Products</Link>
             <a
               className="btn ghost"
               href={waLink('Hello Montone, I have a question about my order.')}
@@ -77,7 +77,7 @@ export function CartPageView() {
         <span>Your cart</span>
       </nav>
       <div className="lhead">
-        <h1>Your cart</h1>
+        <h1>Your Cart</h1>
         <p className="muted">
           {cart?.totalQuantity} item{cart?.totalQuantity === 1 ? '' : 's'} in your cart
         </p>
@@ -168,7 +168,7 @@ export function CartPageView() {
         </div>
 
         <aside className="pl-out">
-          <h3>Order summary</h3>
+          <h3>Order Summary</h3>
           <div className="tot" style={{ marginBottom: 8 }}>
             <span>Subtotal</span>
             <b>
@@ -185,12 +185,12 @@ export function CartPageView() {
             </p>
           ) : cart?.checkoutUrl ? (
             <a className="btn block" href={cart.checkoutUrl}>
-              Proceed to checkout
+              Proceed to Checkout
             </a>
           ) : null}
 
           <Link className="btn ghost block" href="/collections/all" style={{ marginTop: 10 }}>
-            Continue shopping
+            Continue Shopping
           </Link>
         </aside>
       </div>

@@ -79,32 +79,32 @@ export function Footer() {
             <h4>Shop</h4>
             <ul>
               <li><Link href="/collections/syrups">Syrups</Link></li>
-              <li><Link href="/collections/pulps">Fruit pulps</Link></li>
-              <li><Link href="/collections/creams">Sweet creams</Link></li>
-              <li><Link href="/collections/milk">Plant-based milks</Link></li>
-              <li><Link href="/collections/all">Shop all</Link></li>
+              <li><Link href="/collections/pulps">Fruit Pulps</Link></li>
+              <li><Link href="/collections/creams">Sweet Creams</Link></li>
+              <li><Link href="/collections/milk">Plant-Based Milks</Link></li>
+              <li><Link href="/collections/all">Shop All</Link></li>
             </ul>
           </div>
           <div>
-            <h4>For cafés</h4>
+            <h4>For Cafés</h4>
             <ul>
-              <li><Link href="/pages/request-a-quote">Request a quote</Link></li>
-              <li><Link href="/pages/order-planner">Order planner</Link></li>
-              <li><Link href="/collections/venue-cafe">Shop by venue</Link></li>
+              <li><Link href="/pages/request-a-quote">Request a Quote</Link></li>
+              <li><Link href="/pages/order-planner">Order Planner</Link></li>
+              <li><Link href="/collections/venue-cafe">Shop by Venue</Link></li>
             </ul>
           </div>
           <div>
             <h4>Montone</h4>
             <ul>
-              <li><Link href="/pages/our-story">Our story</Link></li>
+              <li><Link href="/pages/our-story">Our Story</Link></li>
               <li><Link href="/recipes">Recipes</Link></li>
               <li><Link href="/pages/contact">Contact</Link></li>
-              <li><a href="https://montone.ae/policies/shipping-policy" target="_blank" rel="noopener noreferrer">Shipping policy</a></li>
-              <li><a href="https://montone.ae/policies/privacy-policy" target="_blank" rel="noopener noreferrer">Privacy policy</a></li>
+              <li><a href="https://montone.ae/policies/shipping-policy" target="_blank" rel="noopener noreferrer">Shipping Policy</a></li>
+              <li><a href="https://montone.ae/policies/privacy-policy" target="_blank" rel="noopener noreferrer">Privacy Policy</a></li>
             </ul>
           </div>
           <div>
-            <h4>Talk to us</h4>
+            <h4>Talk to Us</h4>
             <ul>
               <li><a href={`https://wa.me/${WA_NUMBER}`} target="_blank" rel="noopener noreferrer">WhatsApp {WA_DISPLAY}</a></li>
               <li><a href={`tel:${PHONE_TEL}`}>Call {PHONE_DISPLAY}</a></li>

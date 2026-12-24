@@ -195,7 +195,7 @@ export function OrderPlanner({ initialVenue = 'cafe', products = [] }: OrderPlan
       </div>
 
       <aside className="pl-out" id="plout" aria-live="polite">
-        <h3>Your suggested order</h3>
+        <h3>Your Suggested Order</h3>
         <div className="big">
           <b>{totalCases}</b>
           <span>cases {periodLabel}</span>
@@ -239,7 +239,7 @@ export function OrderPlanner({ initialVenue = 'cafe', products = [] }: OrderPlan
           disabled={totalCases === 0}
           onClick={handleAddToQuote}
         >
-          Add {totalCases} cases to quote list
+          Add {totalCases} Cases to Quote List
         </button>
         <p className="fine">
           Standard doses plus a 10% buffer, assuming {CASE_SIZE} units per case. Montone confirms case sizes

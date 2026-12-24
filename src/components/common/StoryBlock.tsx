@@ -16,7 +16,7 @@ export function StoryBlock() {
             />
           </div>
           <div className="story-t">
-            <h2>From a Dubai idea to a made-in-UAE range</h2>
+            <h2>From a Dubai Idea to a Made-in-UAE Range</h2>
             <p>
               Stefania and Walter founded Montone in Dubai to bring high quality food and ingredients to the
               UAE&apos;s cafés, hotels and restaurants. We started by importing from around the world. Today
@@ -24,7 +24,7 @@ export function StoryBlock() {
               company.
             </p>
             <Link className="btn ghost" href="/pages/our-story">
-              Read our story
+              Read Our Story
             </Link>
           </div>
         </div>

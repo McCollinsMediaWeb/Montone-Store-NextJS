@@ -207,13 +207,13 @@ export function ProductDetailView({ product, related }: ProductDetailViewProps) 
                       </button>
                     </span>
                     <button type="button" className="btn" onClick={handleAddCases}>
-                      Add to quote list
+                      Add to Quote List
                     </button>
                   </div>
                   {existingQuote ? (
                     <span className="inlist">
                       <IconCheck /> {existingQuote.cases} {casesWord(existingQuote.cases)} in your quote list ·{' '}
-                      <Link className="link" href="/pages/request-a-quote">View list</Link>
+                      <Link className="link" href="/pages/request-a-quote">View List</Link>
                     </span>
                   ) : null}
                 </div>
@@ -240,10 +240,10 @@ export function ProductDetailView({ product, related }: ProductDetailViewProps) 
 
                 <div className="dl">
                   <a href={waLink(`Hello Montone, please send the spec sheet for ${product.title}`)} target="_blank" rel="noopener noreferrer">
-                    <IconDoc /> Request spec sheet
+                    <IconDoc /> Request Spec Sheet
                   </a>
                   <a href={waLink(`Hello Montone, I would like a sample of ${product.title}`)} target="_blank" rel="noopener noreferrer">
-                    <IconCup /> Request a sample
+                    <IconCup /> Request a Sample
                   </a>
                 </div>
 
@@ -253,7 +253,7 @@ export function ProductDetailView({ product, related }: ProductDetailViewProps) 
                   target="_blank"
                   rel="noopener noreferrer"
                 >
-                  <IconChat /> Ask about this product on WhatsApp
+                  <IconChat /> Ask About This Product on WhatsApp
                 </a>
               </>
             ) : (
@@ -275,7 +275,7 @@ export function ProductDetailView({ product, related }: ProductDetailViewProps) 
                       disabled={cartMutating}
                       onClick={() => addItem(activeVariant.id, qty)}
                     >
-                      {cartMutating ? 'Adding…' : `Add to cart · ${formatMoney(variantPrice * qty, currency)}`}
+                      {cartMutating ? 'Adding…' : `Add to Cart · ${formatMoney(variantPrice * qty, currency)}`}
                     </button>
                   </div>
                 ) : (
@@ -287,7 +287,7 @@ export function ProductDetailView({ product, related }: ProductDetailViewProps) 
                         disabled
                         aria-disabled="true"
                       >
-                        {!inStock ? 'Out of stock' : 'Add to cart'}
+                        {!inStock ? 'Out of Stock' : 'Add to Cart'}
                       </button>
                     </div>
                     <div className="qnote">
@@ -392,7 +392,7 @@ export function ProductDetailView({ product, related }: ProductDetailViewProps) 
           <div className="wrap">
             <div className="sh">
               <div>
-                <h2>Pairs well with</h2>
+                <h2>Pairs Well With</h2>
               </div>
             </div>
             <div className="rail">

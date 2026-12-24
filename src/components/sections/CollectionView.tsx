@@ -93,7 +93,7 @@ export function CollectionView({ kind, value, products, allProducts }: Collectio
       intro = CATEGORY_MAP[value].intro;
     }
     tabs = [
-      { key: 'all', label: 'All products', href: `/collections/all${tradeSuffix}`, active: kind === 'all' },
+      { key: 'all', label: 'All Products', href: `/collections/all${tradeSuffix}`, active: kind === 'all' },
       ...CATEGORIES.map((c) => ({
         key: c.key,
         label: c.name,
@@ -356,7 +356,7 @@ export function CollectionView({ kind, value, products, allProducts }: Collectio
                 style={{ fontSize: 13, padding: '8px 2px' }}
                 onClick={() => setSelected([])}
               >
-                Clear all
+                Clear All
               </button>
             </div>
           ) : null}
@@ -370,21 +370,21 @@ export function CollectionView({ kind, value, products, allProducts }: Collectio
           <section className="s" style={{ paddingBottom: 0 }}>
             <div className="pl-teaser">
               <div>
-                <h2>Starter kit</h2>
+                <h2>Starter Kit</h2>
                 <p className="muted" style={{ margin: '6px 0 0' }}>
                   One case of each product in this range: {products.length} cases in total. Adjust quantities
                   in your quote list.
                 </p>
               </div>
               <button type="button" className="btn" onClick={handleAddStarterKit} disabled={!products.length}>
-                Add starter kit to quote list
+                Add Starter Kit to Quote List
               </button>
             </div>
           </section>
           <section className="s">
             <div className="sh">
               <div>
-                <h2>Plan your volumes</h2>
+                <h2>Plan Your Volumes</h2>
                 <p>Preset for {venue.name.toLowerCase()}. Change the numbers to match your venue.</p>
               </div>
             </div>
@@ -396,11 +396,11 @@ export function CollectionView({ kind, value, products, allProducts }: Collectio
           <div style={{ height: 40 }} />
           <div className="band">
             <div>
-              <h2>Trade prices for cafés</h2>
+              <h2>Trade Prices for Cafés</h2>
               <p>Switch to café view to add products by the case and request a quote.</p>
             </div>
             <button type="button" className="btn" onClick={() => setMode('trade')}>
-              Switch to café view
+              Switch to Café View
             </button>
           </div>
         </>

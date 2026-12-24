@@ -132,7 +132,7 @@ export function ProductCard({ product, forceTrade = false }: ProductCardProps) {
                 </div>
               ) : (
                 <button type="button" className="qadd" onClick={handleAddQuote}>
-                  <IconPlus /> Add to quote
+                  <IconPlus /> Add to Quote
                 </button>
               )}
             </div>

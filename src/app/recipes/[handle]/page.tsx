@@ -80,7 +80,7 @@ export default async function RecipeDetailPage({
         <section className="s">
           <div className="sh">
             <div>
-              <h2>Shop the ingredients</h2>
+              <h2>Shop the Ingredients</h2>
             </div>
           </div>
           <div className="grid">
@@ -97,7 +97,7 @@ export default async function RecipeDetailPage({
             <div>
               <h2>More {(categoryLabel || 'recipes').toLowerCase()}</h2>
             </div>
-            <Link className="link" href="/recipes">All recipes</Link>
+            <Link className="link" href="/recipes">All Recipes</Link>
           </div>
           <div className="rgrid">
             {more.map((r) => (

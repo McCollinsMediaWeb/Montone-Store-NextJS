@@ -21,10 +21,10 @@ export function Header() {
     <>
       <span className="segl">Shopping for</span>
       <button type="button" onClick={() => setMode('home')} aria-pressed={!isTrade}>
-        For home
+        For Home
       </button>
       <button type="button" onClick={() => setMode('trade')} aria-pressed={isTrade}>
-        For your café
+        For Your Café
       </button>
     </>
   );
@@ -53,21 +53,21 @@ export function Header() {
               {isTrade ? (
                 <>
                   <Link href="/collections/all?view=trade">Catalogue</Link>
-                  <Link href="/collections/venue-cafe">Shop by venue</Link>
-                  <Link href="/pages/order-planner">Order planner</Link>
-                  <Link href="/?view=trade#how">How quotes work</Link>
-                  <Link href="/pages/our-story?view=trade">Our story</Link>
+                  <Link href="/collections/venue-cafe">Shop by Venue</Link>
+                  <Link href="/pages/order-planner">Order Planner</Link>
+                  <Link href="/?view=trade#how">How Quotes Work</Link>
+                  <Link href="/pages/our-story?view=trade">Our Story</Link>
                 </>
               ) : (
                 <>
-                  <Link href="/collections/all">Shop all</Link>
+                  <Link href="/collections/all">Shop All</Link>
                   <Link href="/collections/syrups">Syrups</Link>
-                  <Link href="/collections/pulps">Fruit pulps</Link>
-                  <Link href="/collections/creams">Sweet creams</Link>
+                  <Link href="/collections/pulps">Fruit Pulps</Link>
+                  <Link href="/collections/creams">Sweet Creams</Link>
                   <Link className="nav-x" href="/collections/acai">Açai</Link>
-                  <Link className="nav-x" href="/collections/milk">Plant-based milks</Link>
+                  <Link className="nav-x" href="/collections/milk">Plant-Based Milks</Link>
                   <Link href="/recipes">Recipes</Link>
-                  <Link href="/pages/our-story">Our story</Link>
+                  <Link href="/pages/our-story">Our Story</Link>
                 </>
               )}
             </nav>

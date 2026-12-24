@@ -19,7 +19,7 @@ export function ProductAPlus({ handle, altPrefix }: ProductAPlusProps) {
       <div className="wrap">
         <div className="sh">
           <div>
-            <h2 id="aph">From the brand</h2>
+            <h2 id="aph">From the Brand</h2>
           </div>
         </div>
         {config.w ? (
