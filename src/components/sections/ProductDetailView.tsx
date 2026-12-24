@@ -10,6 +10,7 @@ import { ProductGallery } from '@/components/product/ProductGallery';
 import { ProductCard } from '@/components/product/ProductCard';
 import { IconChat, IconCheck, IconCup, IconDoc, IconLeaf, IconMinus, IconPlus, IconTruck } from '@/components/common/Icons';
 import { casesWord, formatMoney, packLabelFrom, waLink } from '@/lib/utils/format';
+import { resolvePrice } from '@/lib/utils/pricing';
 
 interface ProductDetailViewProps {
   product: Product;
@@ -60,11 +61,11 @@ export function ProductDetailView({ product, related }: ProductDetailViewProps) 
     );
   }, [product.variants, selectedOptions]);
 
-  const variantPrice = parseFloat(activeVariant?.price.amount || product.priceRange.minVariantPrice.amount || '0');
-  const currency = activeVariant?.price.currencyCode || product.priceRange.minVariantPrice.currencyCode || 'AED';
-  const compareRaw = activeVariant?.compareAtPrice?.amount;
-  const compareAt = compareRaw && parseFloat(compareRaw) > variantPrice ? parseFloat(compareRaw) : null;
-  const hasRealPrice = Number.isFinite(variantPrice) && variantPrice > 0;
+  const priceInfo = resolvePrice(product, activeVariant);
+  const variantPrice = priceInfo.amount;
+  const currency = priceInfo.currency;
+  const compareAt = priceInfo.compareAt;
+  const hasRealPrice = priceInfo.hasPrice;
   const inStock = activeVariant ? activeVariant.availableForSale : product.availableForSale;
 
   const packLabel = packLabelFrom(product.sizeLabel, product.packNoun);
@@ -278,11 +279,23 @@ export function ProductDetailView({ product, related }: ProductDetailViewProps) 
                     </button>
                   </div>
                 ) : (
-                  <div className="qnote">
-                    {!inStock
-                      ? 'This product is currently out of stock. Message us on WhatsApp to check restock dates.'
-                      : 'This product isn’t available to order online yet. Message us on WhatsApp using the green button and we’ll help you order.'}
-                  </div>
+                  <>
+                    <div className="buyrow">
+                      <button
+                        type="button"
+                        className="btn"
+                        disabled
+                        aria-disabled="true"
+                      >
+                        {!inStock ? 'Out of stock' : 'Add to cart'}
+                      </button>
+                    </div>
+                    <div className="qnote">
+                      {!inStock
+                        ? 'This product is currently out of stock. Message us on WhatsApp to check restock dates.'
+                        : 'This product isn’t available to order online yet. Message us on WhatsApp using the green button and we’ll help you order.'}
+                    </div>
+                  </>
                 )}
 
                 {cartError ? (

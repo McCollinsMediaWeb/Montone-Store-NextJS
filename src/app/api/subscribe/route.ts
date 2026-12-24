@@ -26,5 +26,12 @@ export async function POST(req: NextRequest) {
     [dubaiTime(), email, clip(b.source, 30), b.mode === 'trade' ? 'Café / trade' : 'Home'],
   );
 
-  return NextResponse.json({ ok: true, saved });
+  if (!saved) {
+    return NextResponse.json(
+      { ok: false, saved: false, error: 'Newsletter sign-up is temporarily unavailable. Please try again later.' },
+      { status: 503 },
+    );
+  }
+
+  return NextResponse.json({ ok: true, saved: true });
 }

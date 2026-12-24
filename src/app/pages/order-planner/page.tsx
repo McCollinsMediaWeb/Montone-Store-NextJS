@@ -10,6 +10,7 @@ export const revalidate = 300;
 export const metadata: Metadata = {
   title: 'Order planner | Montone',
   description: 'Work out how many cases to order from your daily orders and menu mix, then add them to your quote list.',
+  robots: { index: false, follow: false },
 };
 
 export default async function OrderPlannerPage() {

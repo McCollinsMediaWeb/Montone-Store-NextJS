@@ -7,23 +7,11 @@ import { useStore } from '@/components/common/StoreProvider';
 import { useCart } from '@/components/cart/CartProvider';
 import { IconMinus, IconPlus } from '@/components/common/Icons';
 import { casesWord, formatMoney, packLabelFrom } from '@/lib/utils/format';
+import { resolvePrice } from '@/lib/utils/pricing';
 
 interface ProductCardProps {
   product: Product;
   forceTrade?: boolean;
-}
-
-export function getDisplayPrice(product: Product): { hasPrice: boolean; amount: number; currency: string; compareAt: number | null } {
-  const minPrice = parseFloat(product.priceRange.minVariantPrice.amount);
-  const currency = product.priceRange.minVariantPrice.currencyCode || 'AED';
-  const compareRaw = product.compareAtPriceRange?.minVariantPrice.amount;
-  const compareAt = compareRaw && parseFloat(compareRaw) > minPrice ? parseFloat(compareRaw) : null;
-  return {
-    hasPrice: Number.isFinite(minPrice) && minPrice > 0,
-    amount: Number.isFinite(minPrice) ? minPrice : 0,
-    currency,
-    compareAt,
-  };
 }
 
 export function ProductCard({ product, forceTrade = false }: ProductCardProps) {
@@ -35,8 +23,8 @@ export function ProductCard({ product, forceTrade = false }: ProductCardProps) {
   const packLabel = packLabelFrom(product.sizeLabel, product.packNoun);
   const existingQuote = quote.find((q) => q.id === product.handle || q.id === product.id);
   const quoteCases = existingQuote?.cases || 0;
-  const priceInfo = getDisplayPrice(product);
   const firstVariant = product.variants[0];
+  const priceInfo = resolvePrice(product, firstVariant);
   const firstSku = firstVariant?.sku || '';
   const buyable = Boolean(priceInfo.hasPrice && firstVariant?.availableForSale && firstVariant.id);
 

@@ -9,6 +9,7 @@ export const revalidate = 300;
 
 export const metadata: Metadata = {
   title: 'Search | Montone',
+  robots: { index: false, follow: false },
 };
 
 export default async function SearchPage() {

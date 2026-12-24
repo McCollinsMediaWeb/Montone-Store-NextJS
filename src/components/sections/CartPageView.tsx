@@ -6,6 +6,7 @@ import { useCart } from '@/components/cart/CartProvider';
 import { useStore } from '@/components/common/StoreProvider';
 import { IconMinus, IconPlus } from '@/components/common/Icons';
 import { formatMoney, waLink } from '@/lib/utils/format';
+import { isValidPositivePrice } from '@/lib/utils/pricing';
 
 export function CartPageView() {
   const { isTrade } = useStore();
@@ -91,6 +92,7 @@ export function CartPageView() {
       <div className="qgrid">
         <div className="qsum" style={{ position: 'static' }}>
           {lines.map((line) => {
+            const hasUnitPrice = isValidPositivePrice(line.merchandise.price.amount);
             const unitPrice = parseFloat(line.merchandise.price.amount) || 0;
             const lineTotal = parseFloat(line.cost.totalAmount.amount) || 0;
             const currency = line.cost.totalAmount.currencyCode || 'AED';
@@ -115,7 +117,7 @@ export function CartPageView() {
                   <small>
                     {[
                       line.merchandise.title !== 'Default Title' ? line.merchandise.title : '',
-                      unitPrice > 0 ? formatMoney(unitPrice, currency) : 'Price coming soon',
+                      hasUnitPrice ? formatMoney(unitPrice, currency) : 'Price coming soon',
                     ]
                       .filter(Boolean)
                       .join(' · ')}
@@ -154,7 +156,7 @@ export function CartPageView() {
                       <IconPlus />
                     </button>
                   </span>
-                  {unitPrice > 0 ? (
+                  {hasUnitPrice ? (
                     <span className="price" style={{ fontSize: 14 }}>
                       {formatMoney(lineTotal, currency)}
                     </span>

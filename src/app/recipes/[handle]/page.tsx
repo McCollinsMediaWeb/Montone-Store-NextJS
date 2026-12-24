@@ -26,6 +26,7 @@ export async function generateMetadata({
   return {
     title: `${title} | Montone recipes`,
     description: sub || `Make ${title} with Montone ingredients.`,
+    alternates: { canonical: `/recipes/${recipe.h}` },
   };
 }
 

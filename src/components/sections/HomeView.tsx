@@ -26,6 +26,7 @@ import { StoryBlock } from '@/components/common/StoryBlock';
 import { VenueTiles } from '@/components/common/VenueTiles';
 import { ProductCard } from '@/components/product/ProductCard';
 import { CASE_SIZE, formatMoney, waLink } from '@/lib/utils/format';
+import { resolvePrice } from '@/lib/utils/pricing';
 
 function CategoryRail() {
   const { isTrade } = useStore();
@@ -73,11 +74,11 @@ function calculateCafeExampleCases(): number {
 }
 
 function bundlePriceDisplay(products: Product[]): React.ReactNode {
-  const prices = products.map((p) => parseFloat(p.priceRange.minVariantPrice.amount));
-  const allPriced = products.length > 0 && prices.every((n) => Number.isFinite(n) && n > 0);
+  const resolved = products.map((p) => resolvePrice(p, p.variants[0]));
+  const allPriced = products.length > 0 && resolved.every((r) => r.hasPrice);
   if (!allPriced) return <span className="soon">Price coming soon</span>;
-  const total = prices.reduce((a, b) => a + b, 0);
-  return <span className="price">{formatMoney(total, products[0]?.priceRange.minVariantPrice.currencyCode || 'AED')}</span>;
+  const total = resolved.reduce((a, r) => a + r.amount, 0);
+  return <span className="price">{formatMoney(total, resolved[0]?.currency || 'AED')}</span>;
 }
 
 export function HomeView({ products }: { products: Product[] }) {

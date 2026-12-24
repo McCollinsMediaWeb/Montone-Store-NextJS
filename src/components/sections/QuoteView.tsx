@@ -184,7 +184,9 @@ export function QuoteView() {
         }),
       });
       const json = await res.json().catch(() => ({}));
-      if (!res.ok) throw new Error(json.error || 'Request failed');
+      if (!res.ok || !json.ok) {
+        throw new Error(json.error || 'Automated quote delivery is unavailable right now.');
+      }
 
       const ref = String(json.ref || 'Q-PENDING');
       const delivered = Array.isArray(json.delivered) && json.delivered.length > 0;
@@ -201,8 +203,12 @@ export function QuoteView() {
         const w = window as unknown as { dataLayer?: Array<Record<string, unknown>> };
         w.dataLayer?.push({ event: 'quote_request', ref });
       } catch {}
-    } catch {
-      setError("We couldn't send your request just now. Try again, or send it directly on WhatsApp.");
+    } catch (err) {
+      setError(
+        err instanceof Error && err.message
+          ? err.message
+          : "We couldn't send your request just now. Try again, or send it directly on WhatsApp.",
+      );
     } finally {
       setSending(false);
     }

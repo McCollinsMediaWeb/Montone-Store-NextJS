@@ -53,7 +53,11 @@ export async function generateMetadata({
   const { handle } = await params;
   const resolved = resolveCollection(decodeURIComponent(handle));
   if (!resolved) return { title: 'Collection not found | Montone' };
-  return { title: `${resolved.title} | Montone` };
+  return {
+    title: `${resolved.title} | Montone`,
+    alternates: { canonical: `/collections/${handle}` },
+    ...(resolved.kind === 'venue' ? { robots: { index: false, follow: false } } : {}),
+  };
 }
 
 export default async function CollectionPage({

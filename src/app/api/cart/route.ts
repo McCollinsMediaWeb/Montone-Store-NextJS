@@ -8,6 +8,7 @@ import {
   updateCartLines,
 } from '@/lib/shopify/cart';
 import type { ShopifyCart } from '@/lib/shopify/types';
+import { isValidPositivePrice } from '@/lib/utils/pricing';
 
 const CART_COOKIE = 'mt_shopify_cart_id';
 const VARIANT_GID_RE = /^gid:\/\/shopify\/ProductVariant\/\d+$/;
@@ -24,7 +25,7 @@ const COOKIE_OPTIONS = {
 /** Strip internal Shopify cart ID before returning payload to browser */
 function sanitizeCart(cart: ShopifyCart | null) {
   if (!cart) return null;
-  const hasZeroPricedItem = cart.lines.some((line) => (parseFloat(line.merchandise.price.amount) || 0) <= 0);
+  const hasZeroPricedItem = cart.lines.some((line) => !isValidPositivePrice(line.merchandise.price.amount));
   const hasUnavailableItem = cart.lines.some((line) => !line.merchandise.availableForSale);
   return {
     checkoutUrl: hasZeroPricedItem || hasUnavailableItem ? null : cart.checkoutUrl,
@@ -96,7 +97,7 @@ export async function POST(req: NextRequest) {
       if (!check.availableForSale) {
         return NextResponse.json({ error: 'This product variant is currently out of stock.' }, { status: 409 });
       }
-      if (check.priceAmount <= 0) {
+      if (!isValidPositivePrice(check.priceAmount)) {
         return NextResponse.json(
           { error: 'Price coming soon — this item cannot be added to the online cart yet.' },
           { status: 409 },
@@ -107,7 +108,7 @@ export async function POST(req: NextRequest) {
       if (existingCartId) {
         result = await addCartLines(existingCartId, [{ merchandiseId, quantity }]);
         // If stored cart expired or is invalid, create a new cart transparently
-        if (!result.cart && result.userErrors.length > 0) {
+        if (!result.cart) {
           result = await createCart([{ merchandiseId, quantity }]);
         }
       } else {

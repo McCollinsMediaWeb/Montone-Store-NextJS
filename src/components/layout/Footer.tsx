@@ -22,17 +22,22 @@ export function Footer() {
     setSubmitting(true);
     setMessage('Signing you up…');
     try {
-      await fetch('/api/subscribe', {
+      const res = await fetch('/api/subscribe', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ email: v, source: 'footer', mode, website: '' }),
       });
+      const json = await res.json().catch(() => ({}));
+      if (!res.ok || !json.ok) {
+        setMessage(json.error || 'Could not sign you up right now. Please try again later.');
+      } else {
+        setMessage('Thanks, you’re on the list.');
+        setEmail('');
+      }
     } catch {
-      // keep UX consistent with original site
+      setMessage('Could not sign you up right now. Please try again later.');
     }
     setSubmitting(false);
-    setMessage('Thanks, you’re on the list.');
-    setEmail('');
   }
 
   return (

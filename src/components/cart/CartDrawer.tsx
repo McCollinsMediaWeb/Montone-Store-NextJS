@@ -6,6 +6,7 @@ import { useCart } from '@/components/cart/CartProvider';
 import { useStore } from '@/components/common/StoreProvider';
 import { IconClose, IconMinus, IconPlus } from '@/components/common/Icons';
 import { formatMoney, waLink } from '@/lib/utils/format';
+import { isValidPositivePrice } from '@/lib/utils/pricing';
 
 export function CartDrawer() {
   const { isTrade } = useStore();
@@ -61,7 +62,7 @@ export function CartDrawer() {
             </div>
           ) : (
             lines.map((line) => {
-              const unitPrice = parseFloat(line.merchandise.price.amount) || 0;
+              const hasUnitPrice = isValidPositivePrice(line.merchandise.price.amount);
               const lineTotal = parseFloat(line.cost.totalAmount.amount) || 0;
               const currency = line.cost.totalAmount.currencyCode || 'AED';
               const imgUrl = line.merchandise.image?.url || '';
@@ -110,7 +111,7 @@ export function CartDrawer() {
                           <IconPlus />
                         </button>
                       </span>
-                      {unitPrice > 0 ? (
+                      {hasUnitPrice ? (
                         <span className="price">{formatMoney(lineTotal, currency)}</span>
                       ) : (
                         <span className="soon">Price coming soon</span>
