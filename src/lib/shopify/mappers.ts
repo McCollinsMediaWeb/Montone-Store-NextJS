@@ -77,6 +77,54 @@ const TITLE_OVERRIDES: Record<string, string> = {
   'mai-dubai-glass-bottle-sparkling-water-1': 'Mai Dubai sparkling water, glass bottle 750 ml',
 };
 
+const MINOR_WORDS = new Set(['a', 'an', 'and', 'as', 'at', 'but', 'by', 'for', 'in', 'of', 'on', 'or', 'the', 'to', 'with']);
+const UNIT_WORDS = new Set(['ml', 'l', 'g', 'kg']);
+const BRAND_CASING: Record<string, string> = {
+  milklab: 'MilkLab',
+  uae: 'UAE',
+  bbq: 'BBQ',
+};
+
+function toTitleCase(input: string): string {
+  const tokens = input.replace(/\s+/g, ' ').trim().split(' ');
+  return tokens
+    .map((word, index) => {
+      if (!word) return word;
+      // Preserve leading punctuation like "("
+      const match = word.match(/^([([{"']*)(.*?)([)\]}"',.:;!?]*)$/);
+      if (!match) return word;
+      const [, lead, core, trail] = match;
+      if (!core) return word;
+
+      const lower = core.toLowerCase();
+      if (BRAND_CASING[lower]) {
+        return `${lead}${BRAND_CASING[lower]}${trail}`;
+      }
+      // Keep metric units lowercase (except standalone "L" for litres)
+      if (lower === 'l' && index > 0 && /^\d/.test(tokens[index - 1])) {
+        return `${lead}L${trail}`;
+      }
+      if (UNIT_WORDS.has(lower) && index > 0 && /^\d/.test(tokens[index - 1])) {
+        return `${lead}${lower}${trail}`;
+      }
+      // Keep minor words lowercase unless first word or right after opening punctuation
+      if (index > 0 && !lead && MINOR_WORDS.has(lower)) {
+        return `${lead}${lower}${trail}`;
+      }
+      // Capitalize first letter (and after hyphen), preserving rest of word for acronyms like "100%" or "30%"
+      const titled = core
+        .split('-')
+        .map((part) => {
+          const pLower = part.toLowerCase();
+          if (BRAND_CASING[pLower]) return BRAND_CASING[pLower];
+          return part.charAt(0).toUpperCase() + part.slice(1);
+        })
+        .join('-');
+      return `${lead}${titled}${trail}`;
+    })
+    .join(' ');
+}
+
 function deriveCategoryKey(handle: string, tags: string[]): string {
   const joined = `${tags.map((t) => t.toLowerCase()).join('|')}|${handle.toLowerCase()}`;
   if (/mai-dubai|water/.test(joined)) return 'water';
@@ -173,7 +221,7 @@ export function mapShopifyProduct(raw: RawShopifyProduct): Product {
   const categoryKey = deriveCategoryKey(raw.handle, tags);
   const catCfg = CATEGORY_MAP[categoryKey];
   const rawTitle = raw.title.replace(/\s+/g, ' ').trim();
-  const title = TITLE_OVERRIDES[raw.handle] || (rawTitle ? rawTitle.charAt(0).toUpperCase() + rawTitle.slice(1) : raw.handle);
+  const title = toTitleCase(TITLE_OVERRIDES[raw.handle] || rawTitle || raw.handle);
 
   const rawImages = (raw.images?.edges || []).map((e) => e.node);
   const fixUrl = IMAGE_FIX_OVERRIDES[raw.handle];
