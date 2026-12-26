@@ -1,6 +1,7 @@
 export const SITE_CDN = 'https://cdn.shopify.com/s/files/1/0949/7814/6604/files/';
 
 export const V7 = (name: string) => `/assets/img/v7/${name}.jpg`;
+export const V8 = (name: string) => `/assets/img/v7/${name}.webp`;
 
 export const LOGO_IMG = '/assets/img/montone-logo.png';
 
@@ -22,18 +23,18 @@ export interface CategoryConfig {
 }
 
 export const CATEGORIES: CategoryConfig[] = [
-  { key: 'syrups', name: 'Syrups', intro: '1 L bottles for coffee, mocktails, milkshakes and desserts.', image: V7('cat-syrups'), defaultDose: 30, defaultDoseUnit: 'ml', defaultPackNoun: 'bottles' },
-  { key: 'pulps', name: 'Fruit Pulps', intro: '1.25 kg bottles of fruit pulp for drinks and desserts.', image: V7('cat-pulps'), defaultDose: 40, defaultDoseUnit: 'g', defaultPackNoun: 'bottles' },
-  { key: 'creams', name: 'Sweet Creams', intro: 'Pistachio, hazelnut and more for pastry and fillings.', image: V7('cat-creams'), defaultDose: 20, defaultDoseUnit: 'g', defaultPackNoun: 'tubs' },
-  { key: 'toppings', name: 'Sauces and Toppings', intro: 'Sauces and toppings for desserts, shakes and bowls.', image: V7('cat-toppings'), defaultDose: 20, defaultDoseUnit: 'g', defaultPackNoun: 'bottles' },
-  { key: 'acai', name: 'Açai', intro: 'Brazilian açai with guaraná for bowls and smoothies.', image: V7('cat-acai'), defaultDose: 100, defaultDoseUnit: 'g', defaultPackNoun: 'tubs' },
-  { key: 'milk', name: 'Plant-Based Milks', intro: 'MilkLab barista milks: oat, almond, soy, coconut and macadamia, made for steaming.', image: V7('cat-milk'), defaultDose: 200, defaultDoseUnit: 'ml', defaultPackNoun: 'cartons' },
-  { key: 'coffee', name: 'Coffee Beans', intro: 'Single-origin whole beans.', image: V7('cat-coffee'), defaultDose: 18, defaultDoseUnit: 'g', defaultPackNoun: 'bags' },
-  { key: 'blends', name: 'Speciality Blends', intro: 'Colour-rich powders for lattes and baking.', image: V7('cat-blends'), defaultDose: 5, defaultDoseUnit: 'g', defaultPackNoun: 'pouches' },
-  { key: 'softserve', name: 'Soft Serve', intro: 'Powder mixes for soft-serve machines.', image: V7('cat-softserve'), defaultDose: 100, defaultDoseUnit: 'ml', defaultPackNoun: 'bags' },
-  { key: 'choc', name: 'Chocolate', intro: 'Chocolate powder and callets for drinks and baking.', image: V7('cat-choc'), defaultDose: 25, defaultDoseUnit: 'g', defaultPackNoun: 'bags' },
-  { key: 'granola', name: 'Granola', intro: 'Crunchy granola for bowls and breakfast.', image: V7('cat-granola'), defaultDose: 40, defaultDoseUnit: 'g', defaultPackNoun: 'pouches' },
-  { key: 'water', name: 'Water', intro: 'Still and sparkling water in glass, plus coconut water.', image: V7('cat-water'), defaultDose: 330, defaultDoseUnit: 'ml', defaultPackNoun: 'bottles' },
+  { key: 'syrups', name: 'Syrups', intro: '1 L bottles for coffee, mocktails, milkshakes and desserts.', image: V8('syrups'), defaultDose: 30, defaultDoseUnit: 'ml', defaultPackNoun: 'bottles' },
+  { key: 'pulps', name: 'Fruit Pulps', intro: '1.25 kg bottles of fruit pulp for drinks and desserts.', image: V8('fruit-pulps'), defaultDose: 40, defaultDoseUnit: 'g', defaultPackNoun: 'bottles' },
+  { key: 'creams', name: 'Sweet Creams', intro: 'Pistachio, hazelnut and more for pastry and fillings.', image: V8('sweet-creams'), defaultDose: 20, defaultDoseUnit: 'g', defaultPackNoun: 'tubs' },
+  { key: 'toppings', name: 'Sauces and Toppings', intro: 'Sauces and toppings for desserts, shakes and bowls.', image: V8('sauces-and-toppings'), defaultDose: 20, defaultDoseUnit: 'g', defaultPackNoun: 'bottles' },
+  { key: 'acai', name: 'Açai', intro: 'Brazilian açai with guaraná for bowls and smoothies.', image: V8('acai'), defaultDose: 100, defaultDoseUnit: 'g', defaultPackNoun: 'tubs' },
+  { key: 'milk', name: 'Plant-Based Milks', intro: 'MilkLab barista milks: oat, almond, soy, coconut and macadamia, made for steaming.', image: V8('plant-based-milks'), defaultDose: 200, defaultDoseUnit: 'ml', defaultPackNoun: 'cartons' },
+  { key: 'coffee', name: 'Coffee Beans', intro: 'Single-origin whole beans.', image: V8('coffee-beans'), defaultDose: 18, defaultDoseUnit: 'g', defaultPackNoun: 'bags' },
+  { key: 'blends', name: 'Speciality Blends', intro: 'Colour-rich powders for lattes and baking.', image: V8('speciality-blends'), defaultDose: 5, defaultDoseUnit: 'g', defaultPackNoun: 'pouches' },
+  { key: 'softserve', name: 'Soft Serve', intro: 'Powder mixes for soft-serve machines.', image: V8('soft-serve'), defaultDose: 100, defaultDoseUnit: 'ml', defaultPackNoun: 'bags' },
+  { key: 'choc', name: 'Chocolate', intro: 'Chocolate powder and callets for drinks and baking.', image: V8('chocolate'), defaultDose: 25, defaultDoseUnit: 'g', defaultPackNoun: 'bags' },
+  { key: 'granola', name: 'Granola', intro: 'Crunchy granola for bowls and breakfast.', image: V8('granola'), defaultDose: 40, defaultDoseUnit: 'g', defaultPackNoun: 'pouches' },
+  { key: 'water', name: 'Water', intro: 'Still and sparkling water in glass, plus coconut water.', image: V8('water'), defaultDose: 330, defaultDoseUnit: 'ml', defaultPackNoun: 'bottles' },
 ];
 
 export const CATEGORY_MAP: Record<string, CategoryConfig> = Object.fromEntries(

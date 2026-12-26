@@ -1137,6 +1137,14 @@ a.logo,
 
 a.ptile b { color: var(--ink); line-height: 1.28; }
 a.ptile span { color: var(--mute); line-height: 1.42; }
+a.cat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+a.cat i {
+  display: block;
+}
 a.cat span { color: var(--ink); line-height: 1.3; }
 a.venue .vt b { color: var(--ink); line-height: 1.28; }
 a.venue .vt span { color: var(--mute); line-height: 1.4; }

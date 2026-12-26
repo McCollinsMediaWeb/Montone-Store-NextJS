@@ -39,7 +39,7 @@ function CategoryRail() {
           className={`cat${c.key === 'toppings' ? ' cat-pk' : ''}`}
         >
           <i>
-            <img src={c.image} alt={c.name} loading="lazy" decoding="async" />
+            <img src={c.image} alt={c.name} decoding="async" />
           </i>
           <span>{c.name}</span>
         </Link>
