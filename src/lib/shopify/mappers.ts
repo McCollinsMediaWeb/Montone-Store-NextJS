@@ -133,10 +133,10 @@ function deriveCategoryKey(handle: string, tags: string[]): string {
   if (/sweet creams/.test(joined)) return 'creams';
   if (/plant based milk/.test(joined)) return 'milk';
   if (/coffee beans/.test(joined)) return 'coffee';
+  if (/topping/.test(joined)) return 'toppings';
   if (/chocolate/.test(joined)) return 'choc';
   if (/speciality blends|tea powder/.test(joined)) return 'blends';
   if (/ice cream/.test(joined)) return 'softserve';
-  if (/toppings/.test(joined)) return 'toppings';
   if (/granola/.test(joined)) return 'granola';
   if (/acai/.test(joined)) return 'acai';
   return 'toppings';
