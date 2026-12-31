@@ -34,6 +34,21 @@ export interface ProductVariant {
   image: ProductImage | null;
 }
 
+export interface ProductCollectionRef {
+  id: string;
+  handle: string;
+  title: string;
+}
+
+export interface CollectionSummary {
+  id: string;
+  handle: string;
+  title: string;
+  description: string;
+  image: ProductImage | null;
+  hasProducts?: boolean;
+}
+
 export interface Product {
   id: string;
   handle: string;
@@ -54,8 +69,14 @@ export interface Product {
     minVariantPrice: MoneyV2;
     maxVariantPrice: MoneyV2;
   };
-  /** Derived storefront metadata */
+  /** Shopify collections this product belongs to (source of truth) */
+  collections: ProductCollectionRef[];
+  /** Configured category keys matched strictly by Shopify collection handle/ID */
+  categoryKeys: string[];
+  /** Primary configured category key & display title (convenience aliases for categoryKeys[0]) */
   categoryKey: string;
+  categoryTitle: string;
+  /** Derived storefront metadata */
   brandKey: string;
   productType: string;
   origin: string | null;

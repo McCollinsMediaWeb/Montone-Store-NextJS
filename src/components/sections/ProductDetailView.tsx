@@ -70,7 +70,9 @@ export function ProductDetailView({ product, related }: ProductDetailViewProps) 
 
   const packLabel = packLabelFrom(product.sizeLabel, product.packNoun);
   const existingQuote = quote.find((q) => q.id === product.handle || q.id === product.id);
-  const catName = CATEGORY_MAP[product.categoryKey]?.name || 'Shop';
+  const catCfg = product.categoryKey ? CATEGORY_MAP[product.categoryKey] : undefined;
+  const catName = catCfg?.name || 'Shop';
+  const catHandle = catCfg?.key || 'all';
 
   const hasCustomOptions =
     product.options.length > 0 &&
@@ -122,7 +124,7 @@ export function ProductDetailView({ product, related }: ProductDetailViewProps) 
         <nav className="crumb" aria-label="Breadcrumb">
           <Link href={isTrade ? '/?view=trade' : '/'}>Home</Link>
           <span>/</span>
-          <Link href={isTrade ? `/collections/${product.categoryKey}?view=trade` : `/collections/${product.categoryKey}`}>
+          <Link href={isTrade ? `/collections/${catHandle}?view=trade` : `/collections/${catHandle}`}>
             {catName}
           </Link>
           <span>/</span>

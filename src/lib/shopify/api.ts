@@ -2,6 +2,7 @@ import 'server-only';
 import { storefrontFetch } from './client';
 import {
   getCollectionByHandleQuery,
+  getCollectionByIdQuery,
   getCollectionsListQuery,
   getProductByHandleQuery,
   getProductsQuery,
@@ -9,11 +10,10 @@ import {
 } from './queries';
 import {
   mapShopifyProduct,
-  SHOPIFY_COLLECTION_MAP,
   type RawShopifyProduct,
 } from './mappers';
-import type { Collection, Product, Recipe } from './types';
-import { BRANDS, PURPOSE_MAP, VENUE_MAP } from '@/lib/data/storefront-config';
+import type { Collection, CollectionSummary, Product, ProductImage, Recipe } from './types';
+import { BRANDS, CATEGORY_MAP, PURPOSE_MAP, VENUE_MAP } from '@/lib/data/storefront-config';
 import { shortTitle } from '@/lib/utils/format';
 
 interface ProductsConnectionResponse {
@@ -33,7 +33,7 @@ interface CollectionByHandleResponse {
     handle: string;
     title: string;
     description: string;
-    image: { url: string; altText: string | null; width?: number; height?: number } | null;
+    image: ProductImage | null;
     products: {
       pageInfo: { hasNextPage: boolean; endCursor: string | null };
       edges: Array<{ node: RawShopifyProduct }>;
@@ -50,7 +50,15 @@ interface CollectionsListResponse {
         handle: string;
         title: string;
         description: string;
-        image: { url: string; altText: string | null } | null;
+        image: ProductImage | null;
+        products?: {
+          edges: Array<{
+            node: {
+              id: string;
+              images?: { edges: Array<{ node: ProductImage }> };
+            };
+          }>;
+        };
       };
     }>;
   };
@@ -107,10 +115,14 @@ export async function getProductByHandle(handle: string): Promise<Product | null
   }
 }
 
-/** Fetch a single Shopify collection's products by Shopify handle */
-export async function getCollectionByShopifyHandle(shopifyHandle: string): Promise<Collection | null> {
+/** Fetch a single Shopify collection's products by Shopify handle or ID/GID */
+async function fetchPaginatedCollection(
+  getQuery: () => string,
+  baseVariables: Record<string, unknown>,
+  label: string,
+): Promise<Collection | null> {
   try {
-    const query = getCollectionByHandleQuery();
+    const query = getQuery();
     const products: Product[] = [];
     let after: string | null = null;
     let hasNextPage = true;
@@ -121,9 +133,9 @@ export async function getCollectionByShopifyHandle(shopifyHandle: string): Promi
       guard += 1;
       const data: CollectionByHandleResponse = await storefrontFetch<CollectionByHandleResponse>({
         query,
-        variables: { handle: shopifyHandle, first: 100, after },
+        variables: { ...baseVariables, first: 100, after },
         revalidate: 300,
-        tags: ['shopify-collections', `shopify-collection-${shopifyHandle}`],
+        tags: ['shopify-collections', `shopify-collection-${label}`],
       });
       if (!data.collection) return null;
       if (!meta) {
@@ -142,28 +154,72 @@ export async function getCollectionByShopifyHandle(shopifyHandle: string): Promi
 
     return meta ? { ...meta, products } : null;
   } catch (err) {
-    console.error(`Failed to fetch collection "${shopifyHandle}":`, err instanceof Error ? err.message : err);
+    console.error(`Failed to fetch collection "${label}":`, err instanceof Error ? err.message : err);
     return null;
   }
 }
 
-/** Fetch all Shopify collection headers (no products) */
-export async function getCollectionsList() {
+/** Fetch a single Shopify collection's products by Shopify handle */
+export async function getCollectionByShopifyHandle(shopifyHandle: string): Promise<Collection | null> {
+  return fetchPaginatedCollection(getCollectionByHandleQuery, { handle: shopifyHandle }, shopifyHandle);
+}
+
+/** Fetch a single Shopify collection's products by Shopify collection GID or numeric ID */
+export async function getCollectionByShopifyId(shopifyId: string): Promise<Collection | null> {
+  const gid = /^\d+$/.test(shopifyId.trim())
+    ? `gid://shopify/Collection/${shopifyId.trim()}`
+    : shopifyId.trim();
+  return fetchPaginatedCollection(getCollectionByIdQuery, { id: gid }, gid);
+}
+
+/** Fetch a Shopify collection by either handle, full GID, or numeric ID */
+export async function getCollectionByShopifyRef(ref: string): Promise<Collection | null> {
+  const cleaned = ref.trim();
+  if (!cleaned) return null;
+  if (cleaned.startsWith('gid://') || /^\d+$/.test(cleaned)) {
+    return getCollectionByShopifyId(cleaned);
+  }
+  return getCollectionByShopifyHandle(cleaned);
+}
+
+/** Fetch ALL Shopify collection headers (no products) */
+export async function getCollectionsList(): Promise<CollectionSummary[]> {
   try {
-    const data = await storefrontFetch<CollectionsListResponse>({
-      query: getCollectionsListQuery(),
-      variables: { first: 50, after: null },
-      revalidate: 300,
-      tags: ['shopify-collections'],
-    });
-    return data.collections.edges.map((e) => e.node);
+    const query = getCollectionsListQuery();
+    const collected: CollectionSummary[] = [];
+    let after: string | null = null;
+    let hasNextPage = true;
+    let guard = 0;
+
+    while (hasNextPage && guard < 10) {
+      guard += 1;
+      const data: CollectionsListResponse = await storefrontFetch<CollectionsListResponse>({
+        query,
+        variables: { first: 50, after },
+        revalidate: 300,
+        tags: ['shopify-collections'],
+      });
+      for (const { node } of data.collections.edges) {
+        collected.push({
+          id: node.id,
+          handle: node.handle,
+          title: node.title,
+          description: node.description,
+          image: node.image || null,
+        });
+      }
+      hasNextPage = data.collections.pageInfo.hasNextPage;
+      after = data.collections.pageInfo.endCursor;
+    }
+
+    return collected;
   } catch (err) {
     console.error('Failed to fetch collections list:', err instanceof Error ? err.message : err);
     return [];
   }
 }
 
-/** Resolve products for any Montone URL collection (all, category, purpose, brand, venue) */
+/** Resolve products for any Montone URL collection (all, configured category, purpose, brand, venue) */
 export async function getStorefrontCollectionProducts(
   kind: 'all' | 'cat' | 'purpose' | 'brand' | 'venue',
   value: string,
@@ -173,25 +229,24 @@ export async function getStorefrontCollectionProducts(
   }
 
   if (kind === 'cat') {
-    const mapped = SHOPIFY_COLLECTION_MAP[value];
-    if (mapped) {
-      const handles = Array.isArray(mapped) ? mapped : [mapped];
-      const results = await Promise.all(handles.map((h) => getCollectionByShopifyHandle(h)));
-      const seen = new Set<string>();
-      const merged: Product[] = [];
-      for (const col of results) {
-        if (!col) continue;
-        for (const p of col.products) {
-          if (!seen.has(p.handle)) {
-            seen.add(p.handle);
-            merged.push(p);
-          }
+    const catCfg = CATEGORY_MAP[value];
+    if (!catCfg || !catCfg.shopifyCollections.length) return [];
+
+    const results = await Promise.all(
+      catCfg.shopifyCollections.map((ref) => getCollectionByShopifyRef(ref)),
+    );
+    const seen = new Set<string>();
+    const merged: Product[] = [];
+    for (const col of results) {
+      if (!col) continue;
+      for (const p of col.products) {
+        if (!seen.has(p.handle)) {
+          seen.add(p.handle);
+          merged.push(p);
         }
       }
-      if (merged.length > 0) return merged;
     }
-    const all = await getAllProducts();
-    return all.filter((p) => p.categoryKey === value);
+    return merged;
   }
 
   const all = await getAllProducts();
@@ -242,12 +297,14 @@ const REC_ALIAS: Record<string, string> = {
   'açaí': 'montone-acai-with-guarana',
 };
 
-const MATCHABLE_CATS = new Set(['syrups', 'pulps', 'creams', 'acai', 'milk', 'toppings', 'blends', 'coffee']);
+function isWaterProduct(p: Product): boolean {
+  return p.categoryKeys.includes('water');
+}
 
 export function matchRecipeProducts(recipe: Recipe, allProducts: Product[]): Product[] {
   const text = `${recipe.t} ${recipe.html}`.toLowerCase().replace(/<[^>]+>/g, ' ');
   return allProducts
-    .filter((p) => MATCHABLE_CATS.has(p.categoryKey))
+    .filter((p) => !isWaterProduct(p))
     .filter((p) => {
       const k = shortTitle(p.title)
         .toLowerCase()
@@ -277,7 +334,7 @@ export function getMainRecipeProduct(recipe: Recipe, matched: Product[]): Produc
     const i = text.indexOf(k, s0);
     return i < 0 ? 1e9 : i;
   };
-  const inTitle = (p: Product) => (titleNorm.includes(p.categoryKey === 'acai' ? 'acai' : '§') ? 0 : 1);
+  const inTitle = (p: Product) => (titleNorm.includes(p.categoryKeys.includes('acai') ? 'acai' : '§') ? 0 : 1);
   const posAlias = (p: Product) => {
     const found = Object.entries(REC_ALIAS).find(([, handle]) => handle === p.handle);
     if (!found) return pos(p);

@@ -17,24 +17,26 @@ export interface CategoryConfig {
   name: string;
   intro: string;
   image: string;
+  /** Shopify collection handle(s) or ID(s) (e.g. 'sweet-creams' or 'gid://shopify/Collection/123456') */
+  shopifyCollections: string[];
   defaultDose: number;
   defaultDoseUnit: string;
   defaultPackNoun: string;
 }
 
 export const CATEGORIES: CategoryConfig[] = [
-  { key: 'syrups', name: 'Syrups', intro: '1 L bottles for coffee, mocktails, milkshakes and desserts.', image: V8('syrups'), defaultDose: 30, defaultDoseUnit: 'ml', defaultPackNoun: 'bottles' },
-  { key: 'pulps', name: 'Fruit Pulps', intro: '1.25 kg bottles of fruit pulp for drinks and desserts.', image: V8('fruit-pulps'), defaultDose: 40, defaultDoseUnit: 'g', defaultPackNoun: 'bottles' },
-  { key: 'creams', name: 'Sweet Creams', intro: 'Pistachio, hazelnut and more for pastry and fillings.', image: V8('sweet-creams'), defaultDose: 20, defaultDoseUnit: 'g', defaultPackNoun: 'tubs' },
-  { key: 'toppings', name: 'Sauces and Toppings', intro: 'Sauces and toppings for desserts, shakes and bowls.', image: V8('sauces-and-toppings'), defaultDose: 20, defaultDoseUnit: 'g', defaultPackNoun: 'bottles' },
-  { key: 'acai', name: 'Açai', intro: 'Brazilian açai with guaraná for bowls and smoothies.', image: V8('acai'), defaultDose: 100, defaultDoseUnit: 'g', defaultPackNoun: 'tubs' },
-  { key: 'milk', name: 'Plant-Based Milks', intro: 'MilkLab barista milks: oat, almond, soy, coconut and macadamia, made for steaming.', image: V8('plant-based-milks'), defaultDose: 200, defaultDoseUnit: 'ml', defaultPackNoun: 'cartons' },
-  { key: 'coffee', name: 'Coffee Beans', intro: 'Single-origin whole beans.', image: V8('coffee-beans'), defaultDose: 18, defaultDoseUnit: 'g', defaultPackNoun: 'bags' },
-  { key: 'blends', name: 'Speciality Blends', intro: 'Colour-rich powders for lattes and baking.', image: V8('speciality-blends'), defaultDose: 5, defaultDoseUnit: 'g', defaultPackNoun: 'pouches' },
-  { key: 'softserve', name: 'Soft Serve', intro: 'Powder mixes for soft-serve machines.', image: V8('soft-serve'), defaultDose: 100, defaultDoseUnit: 'ml', defaultPackNoun: 'bags' },
-  { key: 'choc', name: 'Chocolate', intro: 'Chocolate powder and callets for drinks and baking.', image: V8('chocolate'), defaultDose: 25, defaultDoseUnit: 'g', defaultPackNoun: 'bags' },
-  { key: 'granola', name: 'Granola', intro: 'Crunchy granola for bowls and breakfast.', image: V8('granola'), defaultDose: 40, defaultDoseUnit: 'g', defaultPackNoun: 'pouches' },
-  { key: 'water', name: 'Water', intro: 'Still and sparkling water in glass, plus coconut water.', image: V8('water'), defaultDose: 330, defaultDoseUnit: 'ml', defaultPackNoun: 'bottles' },
+  { key: 'syrups', name: 'Syrups', intro: '1 L bottles for coffee, mocktails, milkshakes and desserts.', image: V8('syrups'), shopifyCollections: ['syrups'], defaultDose: 30, defaultDoseUnit: 'ml', defaultPackNoun: 'bottles' },
+  { key: 'pulps', name: 'Fruit Pulps', intro: '1.25 kg bottles of fruit pulp for drinks and desserts.', image: V8('fruit-pulps'), shopifyCollections: ['pulps'], defaultDose: 40, defaultDoseUnit: 'g', defaultPackNoun: 'bottles' },
+  { key: 'creams', name: 'Sweet Creams', intro: 'Pistachio, hazelnut and more for pastry and fillings.', image: V8('sweet-creams'), shopifyCollections: ['sweet-creams'], defaultDose: 20, defaultDoseUnit: 'g', defaultPackNoun: 'tubs' },
+  { key: 'toppings', name: 'Sauces and Toppings', intro: 'Sauces and toppings for desserts, shakes and bowls.', image: V8('sauces-and-toppings'), shopifyCollections: ['toppings'], defaultDose: 20, defaultDoseUnit: 'g', defaultPackNoun: 'bottles' },
+  { key: 'acai', name: 'Açai', intro: 'Brazilian açai with guaraná for bowls and smoothies.', image: V8('acai'), shopifyCollections: ['acai-range'], defaultDose: 100, defaultDoseUnit: 'g', defaultPackNoun: 'tubs' },
+  { key: 'milk', name: 'Plant-Based Milks', intro: 'MilkLab barista milks: oat, almond, soy, coconut and macadamia, made for steaming.', image: V8('plant-based-milks'), shopifyCollections: ['milk-range'], defaultDose: 200, defaultDoseUnit: 'ml', defaultPackNoun: 'cartons' },
+  { key: 'coffee', name: 'Coffee Beans', intro: 'Single-origin whole beans.', image: V8('coffee-beans'), shopifyCollections: ['coffee-beans'], defaultDose: 18, defaultDoseUnit: 'g', defaultPackNoun: 'bags' },
+  { key: 'blends', name: 'Speciality Blends', intro: 'Colour-rich powders for lattes and baking.', image: V8('speciality-blends'), shopifyCollections: ['speciality-blends'], defaultDose: 5, defaultDoseUnit: 'g', defaultPackNoun: 'pouches' },
+  { key: 'softserve', name: 'Soft Serve', intro: 'Powder mixes for soft-serve machines.', image: V8('soft-serve'), shopifyCollections: ['ice-cream-powdes'], defaultDose: 100, defaultDoseUnit: 'ml', defaultPackNoun: 'bags' },
+  { key: 'choc', name: 'Chocolate', intro: 'Chocolate powder and callets for drinks and baking.', image: V8('chocolate'), shopifyCollections: ['chocolate-powder', 'chocolate-callets'], defaultDose: 25, defaultDoseUnit: 'g', defaultPackNoun: 'bags' },
+  { key: 'granola', name: 'Granola', intro: 'Crunchy granola for bowls and breakfast.', image: V8('granola'), shopifyCollections: ['granola'], defaultDose: 40, defaultDoseUnit: 'g', defaultPackNoun: 'pouches' },
+  { key: 'water', name: 'Water', intro: 'Still and sparkling water in glass, plus coconut water.', image: V8('water'), shopifyCollections: ['water'], defaultDose: 330, defaultDoseUnit: 'ml', defaultPackNoun: 'bottles' },
 ];
 
 export const CATEGORY_MAP: Record<string, CategoryConfig> = Object.fromEntries(
@@ -42,6 +44,33 @@ export const CATEGORY_MAP: Record<string, CategoryConfig> = Object.fromEntries(
 );
 
 export const CAT_ORDER = CATEGORIES.map((c) => c.key);
+
+/** Exact match (no string heuristics) from Shopify collection handle or ID/GID to configured category keys */
+export function matchCategoryKeysFromShopifyCollections(
+  collections: Array<{ id?: string; handle?: string }>,
+): string[] {
+  const handles = new Set<string>();
+  const ids = new Set<string>();
+  for (const col of collections) {
+    if (col.handle) handles.add(col.handle.trim());
+    if (col.id) {
+      const rawId = col.id.trim();
+      ids.add(rawId);
+      const numeric = rawId.match(/Collection\/(\d+)$/)?.[1];
+      if (numeric) ids.add(numeric);
+    }
+  }
+
+  return CATEGORIES.filter((cat) =>
+    cat.shopifyCollections.some((ref) => {
+      const r = ref.trim();
+      if (!r) return false;
+      if (ids.has(r)) return true;
+      if (/^\d+$/.test(r) && ids.has(`gid://shopify/Collection/${r}`)) return true;
+      return handles.has(r);
+    }),
+  ).map((cat) => cat.key);
+}
 
 export const BRANDS: Record<string, { name: string; description: string; logo: string }> = {
   montone: { name: 'Montone', description: 'Syrups, pulps, creams and more', logo: BRAND_LOGOS.montone },

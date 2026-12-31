@@ -24,9 +24,10 @@ export function casesWord(n: number): string {
 }
 
 export function packLabelFrom(sizeLabel: string, packNoun: string): string {
+  const cleanNoun = packNoun && packNoun !== 'units' ? ` ${packNoun}` : '';
   const size =
     /^\d/.test(sizeLabel) && !sizeLabel.startsWith('1 bag')
-      ? ` · ${sizeLabel.replace(/ (bottle|tub|carton|bag)$/i, '')} ${packNoun}`
+      ? ` · ${sizeLabel.replace(/ (bottle|tub|carton|bag)$/i, '')}${cleanNoun}`
       : '';
   return `Sold by the case${size}`;
 }

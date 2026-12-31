@@ -46,7 +46,9 @@ export default async function ProductDetailPage({
   if (!product) notFound();
 
   const priceInfo = resolvePrice(product, product.variants[0]);
-  const catName = CATEGORY_MAP[product.categoryKey]?.name || 'Shop';
+  const catCfg = product.categoryKey ? CATEGORY_MAP[product.categoryKey] : undefined;
+  const catName = catCfg?.name || 'Shop';
+  const catPath = catCfg ? `/collections/${catCfg.key}` : '/collections/all';
 
   // Never emit fabricated/zero-price Offer structured data
   const productJsonLd: Record<string, unknown> = {
@@ -78,16 +80,17 @@ export default async function ProductDetailPage({
     '@type': 'BreadcrumbList',
     itemListElement: [
       { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE_URL}/` },
-      { '@type': 'ListItem', position: 2, name: catName, item: `${SITE_URL}/collections/${product.categoryKey}` },
+      { '@type': 'ListItem', position: 2, name: catName, item: `${SITE_URL}${catPath}` },
       { '@type': 'ListItem', position: 3, name: product.title, item: `${SITE_URL}/products/${product.handle}` },
     ],
   };
 
+  const productCatKeys = new Set(product.categoryKeys);
   const related = all
     .filter(
       (p) =>
         p.handle !== product.handle &&
-        (p.categoryKey === product.categoryKey ||
+        (p.categoryKeys.some((k) => productCatKeys.has(k)) ||
           ['montonecrunchy-pistachio-cream-30', 'milklab-oat-milk', 'montone-vanilla-syrup'].includes(p.handle)),
     )
     .slice(0, 5);

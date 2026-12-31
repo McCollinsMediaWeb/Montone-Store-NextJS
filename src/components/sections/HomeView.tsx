@@ -103,7 +103,7 @@ export function HomeView({ products }: { products: Product[] }) {
     if (tradeTab === 'all') {
       return TRADE_BEST_HANDLES.map((h) => byHandle.get(h)).filter((p): p is Product => Boolean(p)).slice(0, 8);
     }
-    return products.filter((p) => p.categoryKey === tradeTab).slice(0, 8);
+    return products.filter((p) => p.categoryKeys.includes(tradeTab)).slice(0, 8);
   }, [tradeTab, byHandle, products]);
 
   const featuredRecipes = FEATURED_RECIPE_TITLES.map((t) => getRecipeByTitleStart(t)).filter(Boolean);

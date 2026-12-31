@@ -1,5 +1,5 @@
-import type { Product, ProductImage, ProductVariant } from './types';
-import { CATEGORY_MAP } from '@/lib/data/storefront-config';
+import type { Product, ProductCollectionRef, ProductImage, ProductVariant } from './types';
+import { CATEGORY_MAP, matchCategoryKeysFromShopifyCollections } from '@/lib/data/storefront-config';
 
 export interface RawShopifyProduct {
   id: string;
@@ -35,26 +35,19 @@ export interface RawShopifyProduct {
       };
     }>;
   };
+  collections?: {
+    edges: Array<{
+      node: {
+        id: string;
+        handle: string;
+        title: string;
+      };
+    }>;
+  };
   originMetafield?: { value?: string | null } | null;
   sizeMetafield?: { value?: string | null } | null;
   shelfMetafield?: { value?: string | null } | null;
 }
-
-/** Explicit mapping from local URL category keys → actual Shopify collection handles */
-export const SHOPIFY_COLLECTION_MAP: Record<string, string | string[]> = {
-  syrups: 'syrups',
-  pulps: 'pulps',
-  creams: 'sweet-creams',
-  toppings: 'toppings',
-  acai: 'acai-range',
-  milk: 'milk-range',
-  coffee: 'coffee-beans',
-  blends: 'speciality-blends',
-  softserve: 'ice-cream-powdes',
-  choc: ['chocolate-powder', 'chocolate-callets'],
-  granola: 'granola',
-  water: 'water',
-};
 
 /** Exact white-background pack shot override from original Montone storefront */
 const IMAGE_FIX_OVERRIDES: Record<string, string> = {
@@ -125,77 +118,12 @@ function toTitleCase(input: string): string {
     .join(' ');
 }
 
-function deriveCategoryKey(handle: string, tags: string[]): string {
-  const joined = `${tags.map((t) => t.toLowerCase()).join('|')}|${handle.toLowerCase()}`;
-  if (/mai-dubai|water/.test(joined)) return 'water';
-  if (/syrups/.test(joined) || /ice-tea/.test(handle)) return 'syrups';
-  if (/fruit pulp/.test(joined)) return 'pulps';
-  if (/sweet creams/.test(joined)) return 'creams';
-  if (/plant based milk/.test(joined)) return 'milk';
-  if (/coffee beans/.test(joined)) return 'coffee';
-  if (/topping/.test(joined)) return 'toppings';
-  if (/chocolate/.test(joined)) return 'choc';
-  if (/speciality blends|tea powder/.test(joined)) return 'blends';
-  if (/ice cream/.test(joined)) return 'softserve';
-  if (/granola/.test(joined)) return 'granola';
-  if (/acai/.test(joined)) return 'acai';
-  return 'toppings';
-}
-
 function deriveBrandKey(title: string): string {
   const lower = title.toLowerCase();
   if (/^milklab/.test(lower)) return 'milklab';
   if (/^mai dubai/.test(lower)) return 'maidubai';
   if (/rubicon/.test(lower)) return 'rubicon';
   return 'montone';
-}
-
-function deriveProductType(categoryKey: string, title: string): string {
-  const n = title.toLowerCase();
-  if (categoryKey === 'syrups') {
-    if (/tea/.test(n)) return 'Iced tea syrups';
-    if (/vanilla|caramel|chocolate|hazelnut/.test(n)) return 'Coffee and dessert syrups';
-    if (/mojito|cura|bubble/.test(n)) return 'Mocktail syrups';
-    if (/rose|hibiscus/.test(n)) return 'Floral syrups';
-    return 'Fruit syrups';
-  }
-  if (categoryKey === 'pulps') {
-    if (/straw|rasp|berry/.test(n)) return 'Berry pulps';
-    if (/peach/.test(n)) return 'Stone-fruit pulps';
-    return 'Tropical pulps';
-  }
-  if (categoryKey === 'creams') {
-    if (/pistac/.test(n)) return 'Pistachio creams';
-    if (/hazel|bueno/.test(n)) return 'Hazelnut creams';
-    if (/peanut/.test(n)) return 'Peanut creams';
-    return 'Other sweet creams';
-  }
-  if (categoryKey === 'milk') {
-    if (n.includes('coconut')) return 'Coconut milk';
-    if (n.includes('soy')) return 'Soy milk';
-    if (n.includes('macadamia')) return 'Macadamia milk';
-    if (n.includes('almond')) return 'Almond milk';
-    return 'Oat milk';
-  }
-  if (categoryKey === 'choc') {
-    return /powder/.test(n) ? 'Chocolate powder' : 'Chocolate callets';
-  }
-  if (categoryKey === 'water') {
-    if (/tonic/.test(n)) return 'Tonic water';
-    if (/sparkling|soda/.test(n)) return 'Sparkling water';
-    if (/coconut/.test(n)) return 'Coconut water';
-    return 'Still water';
-  }
-  return (
-    {
-      coffee: 'Whole beans',
-      blends: 'Latte powders',
-      softserve: 'Soft-serve mixes',
-      toppings: 'Sauces and toppings',
-      granola: 'Granola',
-      acai: 'Açai sorbet',
-    }[categoryKey] || 'Other'
-  );
 }
 
 function normalizeSizeLabel(raw: string): string {
@@ -218,8 +146,13 @@ function normalizeSizeLabel(raw: string): string {
 
 export function mapShopifyProduct(raw: RawShopifyProduct): Product {
   const tags = raw.tags || [];
-  const categoryKey = deriveCategoryKey(raw.handle, tags);
-  const catCfg = CATEGORY_MAP[categoryKey];
+  const collections: ProductCollectionRef[] = (raw.collections?.edges || [])
+    .map((e) => e.node)
+    .filter((c): c is ProductCollectionRef => Boolean(c?.handle && c?.title && c.handle !== 'frontpage'))
+    .map((c) => ({ id: c.id, handle: c.handle, title: c.title }));
+  const categoryKeys = matchCategoryKeysFromShopifyCollections(collections);
+  const categoryKey = categoryKeys[0] || '';
+  const catCfg = categoryKey ? CATEGORY_MAP[categoryKey] : undefined;
   const rawTitle = raw.title.replace(/\s+/g, ' ').trim();
   const title = toTitleCase(TITLE_OVERRIDES[raw.handle] || rawTitle || raw.handle);
 
@@ -243,7 +176,7 @@ export function mapShopifyProduct(raw: RawShopifyProduct): Product {
   const rawDesc = (raw.description || '').trim();
   const origin = raw.originMetafield?.value?.trim() || null;
 
-  // Dynamically extract container noun & shelf life from Shopify description only when metafield is missing (zero hardcoding)
+  // Dynamically extract container noun & shelf life from Shopify description only when metafield is missing
   const descSizeMatch = rawDesc.match(/supplied in a ([\d.,]+ ?(?:kg|l|ml|g))\s*(bottle|tub|bag|carton|pouch)?/i);
   const descLifeMatch = rawDesc.match(/shelf life of (\d+\s*months?)/i);
 
@@ -259,6 +192,9 @@ export function mapShopifyProduct(raw: RawShopifyProduct): Product {
     (descLifeMatch?.[1] ? descLifeMatch[1].replace(/\s+/g, ' ').toLowerCase() : '') ||
     'See pack';
 
+  const doseUnit = /\b(kg|g)\b/i.test(baseSize) ? 'g' : 'ml';
+  const packNoun = containerNoun ? `${containerNoun}s` : 'units';
+
   return {
     id: raw.id,
     handle: raw.handle,
@@ -273,15 +209,18 @@ export function mapShopifyProduct(raw: RawShopifyProduct): Product {
     variants,
     priceRange: raw.priceRange,
     compareAtPriceRange: raw.compareAtPriceRange,
+    collections,
+    categoryKeys,
     categoryKey,
+    categoryTitle: catCfg?.name || collections[0]?.title || '',
     brandKey: deriveBrandKey(title),
-    productType: deriveProductType(categoryKey, title),
+    productType: (raw.productType || '').trim(),
     origin,
     sizeLabel,
     shelfLife,
-    dose: catCfg?.defaultDose ?? 30,
-    doseUnit: catCfg?.defaultDoseUnit ?? 'ml',
+    dose: catCfg?.defaultDose ?? (doseUnit === 'g' ? 25 : 30),
+    doseUnit: catCfg?.defaultDoseUnit ?? doseUnit,
     unitAmount: null,
-    packNoun: catCfg?.defaultPackNoun ?? 'units',
+    packNoun: catCfg?.defaultPackNoun ?? packNoun,
   };
 }

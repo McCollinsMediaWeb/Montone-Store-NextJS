@@ -66,6 +66,11 @@ function buildProductFields(): string {
       }
     }
   }
+  collections(first: 20) {
+    edges {
+      node { id handle title }
+    }
+  }
   ${mf}
 `;
 }
@@ -102,6 +107,31 @@ export function getCollectionByHandleQuery(): string {
   return `
     query GetCollectionByHandle($handle: String!, $first: Int!, $after: String) {
       collection(handle: $handle) {
+        id
+        handle
+        title
+        description
+        image { url altText width height }
+        products(first: $first, after: $after) {
+          pageInfo {
+            hasNextPage
+            endCursor
+          }
+          edges {
+            node {
+              ${buildProductFields()}
+            }
+          }
+        }
+      }
+    }
+  `;
+}
+
+export function getCollectionByIdQuery(): string {
+  return `
+    query GetCollectionById($id: ID!, $first: Int!, $after: String) {
+      collection(id: $id) {
         id
         handle
         title

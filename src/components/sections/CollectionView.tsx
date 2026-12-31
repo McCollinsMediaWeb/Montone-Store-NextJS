@@ -44,7 +44,7 @@ export function CollectionView({ kind, value, products, allProducts }: Collectio
 
   const effectiveTrade = isTrade || kind === 'venue';
   const tradeSuffix = effectiveTrade && kind !== 'venue' ? '?view=trade' : '';
-  const facetField: 'categoryKey' | 'productType' = kind === 'cat' ? 'productType' : 'categoryKey';
+  const facetField: 'category' | 'productType' = kind === 'cat' ? 'productType' : 'category';
   const facetLabel = facetField === 'productType' ? 'Product type' : 'Category';
 
   let title = effectiveTrade ? 'Catalogue' : 'All products';
@@ -103,19 +103,32 @@ export function CollectionView({ kind, value, products, allProducts }: Collectio
     ];
   }
 
+  // Facets come strictly from Shopify collection memberships (no string/regex matching)
   const facetOptions = useMemo(() => {
-    const seen: string[] = [];
-    products.forEach((p) => {
-      const v = p[facetField];
-      if (!seen.includes(v)) seen.push(v);
-    });
-    if (facetField === 'categoryKey') {
-      seen.sort((a, b) => CAT_ORDER.indexOf(a) - CAT_ORDER.indexOf(b));
+    if (facetField === 'category') {
+      const counts = new Map<string, number>();
+      for (const p of products) {
+        for (const key of p.categoryKeys) {
+          counts.set(key, (counts.get(key) || 0) + 1);
+        }
+      }
+      return CATEGORIES.filter((c) => (counts.get(c.key) || 0) > 0).map((c) => ({
+        value: c.key,
+        label: c.name,
+        count: counts.get(c.key) || 0,
+      }));
     }
-    return seen.map((v) => ({
-      value: v,
-      label: facetField === 'categoryKey' ? CATEGORY_MAP[v]?.name || v : v,
-      count: products.filter((p) => p[facetField] === v).length,
+
+    const counts = new Map<string, number>();
+    for (const p of products) {
+      const pt = p.productType.trim();
+      if (!pt) continue;
+      counts.set(pt, (counts.get(pt) || 0) + 1);
+    }
+    return Array.from(counts.entries()).map(([pt, count]) => ({
+      value: pt,
+      label: pt,
+      count,
     }));
   }, [products, facetField]);
 
@@ -124,15 +137,26 @@ export function CollectionView({ kind, value, products, allProducts }: Collectio
     [selected, facetOptions],
   );
 
+  const primaryGroupKey = (p: Product) =>
+    facetField === 'category' ? p.categoryKeys[0] || '' : p.productType.trim();
+
   const shown = useMemo(() => {
     const list = activeSelected.length
-      ? products.filter((p) => activeSelected.includes(p[facetField]))
+      ? products.filter((p) =>
+          facetField === 'category'
+            ? p.categoryKeys.some((k) => activeSelected.includes(k))
+            : activeSelected.includes(p.productType.trim()),
+        )
       : products.slice();
 
-    const groupIndex = (p: Product) =>
-      facetField === 'categoryKey'
-        ? CAT_ORDER.indexOf(p.categoryKey)
-        : facetOptions.findIndex((o) => o.value === p.productType);
+    const groupIndex = (p: Product) => {
+      if (facetField === 'category') {
+        const idx = p.categoryKeys[0] ? CAT_ORDER.indexOf(p.categoryKeys[0]) : -1;
+        return idx >= 0 ? idx : CAT_ORDER.length;
+      }
+      const idx = facetOptions.findIndex((o) => o.value === p.productType.trim());
+      return idx >= 0 ? idx : facetOptions.length;
+    };
 
     if (sort === 'best') {
       list.sort(
@@ -176,12 +200,14 @@ export function CollectionView({ kind, value, products, allProducts }: Collectio
     router.push('/pages/request-a-quote');
   }
 
+  const hasFacets = facetOptions.length > 0;
+
   const sorts = effectiveTrade
     ? [
         ['featured', 'Featured'],
         ['az', 'Name, A to Z'],
         ['za', 'Name, Z to A'],
-        ['group', facetLabel],
+        ...(hasFacets ? [['group', facetLabel]] : []),
       ]
     : [
         ['featured', 'Featured'],
@@ -189,7 +215,7 @@ export function CollectionView({ kind, value, products, allProducts }: Collectio
         ['price-asc', 'Price, low to high'],
         ['price-desc', 'Price, high to low'],
         ['az', 'Name, A to Z'],
-        ['group', facetLabel],
+        ...(hasFacets ? [['group', facetLabel]] : []),
       ];
 
   const venue = kind === 'venue' ? VENUE_MAP[value] : undefined;
@@ -239,12 +265,17 @@ export function CollectionView({ kind, value, products, allProducts }: Collectio
 
     const groups: Array<{ key: string; label: string; items: Product[] }> = [];
     shown.forEach((p) => {
-      const gKey = p[facetField];
+      const gKey = primaryGroupKey(p) || '__other';
       let grp = groups.find((g) => g.key === gKey);
       if (!grp) {
         grp = {
           key: gKey,
-          label: facetField === 'categoryKey' ? CATEGORY_MAP[gKey]?.name || gKey : gKey,
+          label:
+            gKey === '__other'
+              ? 'Other'
+              : facetField === 'category'
+                ? CATEGORY_MAP[gKey]?.name || gKey
+                : gKey,
           items: [],
         };
         groups.push(grp);
@@ -302,26 +333,30 @@ export function CollectionView({ kind, value, products, allProducts }: Collectio
         ))}
       </div>
 
-      <div className="lst">
-        <aside className="facets" aria-label="Filters">
-          <div className="fh">
-            <h3>{facetLabel}</h3>
-            {activeSelected.length > 0 ? (
-              <button type="button" className="link" onClick={() => setSelected([])}>
-                Clear
-              </button>
-            ) : null}
-          </div>
-          {renderFacetList('fd')}
-        </aside>
+      <div className="lst" style={hasFacets ? undefined : { gridTemplateColumns: 'minmax(0, 1fr)' }}>
+        {hasFacets ? (
+          <aside className="facets" aria-label="Filters">
+            <div className="fh">
+              <h3>{facetLabel}</h3>
+              {activeSelected.length > 0 ? (
+                <button type="button" className="link" onClick={() => setSelected([])}>
+                  Clear
+                </button>
+              ) : null}
+            </div>
+            {renderFacetList('fd')}
+          </aside>
+        ) : null}
 
         <div className="res">
           <div className="fbar">
-            <button type="button" className="fbtn" onClick={() => setFilterOpen(true)}>
-              <IconFilter />
-              Filter
-              {activeSelected.length > 0 ? <b>{activeSelected.length}</b> : null}
-            </button>
+            {hasFacets ? (
+              <button type="button" className="fbtn" onClick={() => setFilterOpen(true)}>
+                <IconFilter />
+                Filter
+                {activeSelected.length > 0 ? <b>{activeSelected.length}</b> : null}
+              </button>
+            ) : null}
             <span className="count">
               {shown.length} product{shown.length === 1 ? '' : 's'}
             </span>
@@ -346,7 +381,7 @@ export function CollectionView({ kind, value, products, allProducts }: Collectio
                   className="afchip"
                   onClick={() => toggleFacet(v)}
                 >
-                  {facetField === 'categoryKey' ? CATEGORY_MAP[v]?.name || v : v}
+                  {facetField === 'category' ? CATEGORY_MAP[v]?.name || v : v}
                   <IconClose />
                 </button>
               ))}
@@ -406,7 +441,7 @@ export function CollectionView({ kind, value, products, allProducts }: Collectio
         </>
       ) : null}
 
-      {filterOpen ? (
+      {hasFacets && filterOpen ? (
         <div className="layer">
           <div className="scrim" onClick={() => setFilterOpen(false)} />
           <div className="sheet" role="dialog" aria-label="Filter">
